@@ -1,0 +1,24 @@
+# 二进制和压缩包只作为 GitHub Releases 附件交付，不进入 Git 历史。
+*.zip
+*.tar.gz
+*.tgz
+*.exe
+*.bin
+*.part
+*.part[0-9]*
+*.db
+*.db-*
+*.sqlite*
+learning-progress.db.gz
+ielts-server
+/dist/
+/tmp/
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+*.bak
+/.env
+/.env.*
+/runtime-config.json
+/data.json
