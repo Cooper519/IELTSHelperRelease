@@ -192,3 +192,20 @@ Release ID：`463034821`。已正式发布。
 | `plugin-manifest.json` | 816329257 |
 | `resources-manifest.json` | 816329555 |
 | `checksums.txt` | 816329887 |
+
+## 2026-12-01 · 插件 3.0.4 连续安装锁修复（草稿回读中）
+
+插件固定源码：`Cooper519/IELTSHelper` 的 `main@c86602aecedbcfdac65ae42c45e63d89707ed574`；Actions：`46607850410`。
+
+恢复已退出宿主的残留锁，保留多实例互斥并明确组件域与权限错误。沿用已验收的完整资源 1.2.6（源码 `b05da852d57781dd971cc5eeb913a22992e346af`），R2 备用更新源另按额度门禁同步，不改程序 Latest。
+
+| 附件 | 字节数 | SHA-256 |
+|---|---:|---|
+| `ielts-helper-plugin-3.0.4.zip` | 64940 | `be2d12a80332650d39b119dca240068bab4042c90e200e17f424f7a19a64ff77` |
+| `ielts-resources-1.2.6-db-pack.zip` | 18538768 | `91370d823084c656e22d9e06324d5f3aa335efaf617a48aefb69c4b0afd871d2` |
+| `ielts-resources-1.2.6-full.zip` | 73331766 | `13622c2c5b1d8a235e8cbfb16420a7bd21b490cba4d01d0191459e6b9d951a40` |
+| `INSTALL-zh-CN.md` | 2715 | `78c1268fe66af05b6ff10f72bc261c1968210341ff294a7575ca270d6820f967` |
+| `manifest.json` | 2660 | `7abbf9afe023a982aa6f8167ac02cbdd4ce97138a24c1e88e7c224542e9b0b89` |
+| `plugin-manifest.json` | 419 | `5de4dd6ecbab0c88d12583fd0a9535052eb35a6f93174e0803518dc772fcd8ac` |
+| `resources-manifest.json` | 692 | `f95a24d7775b022589ca008cd34078a6dcb0f886353f57d99e673490692684e0` |
+| `checksums.txt` | 633 | `c4ee9d0a3f7ca575678154f5bb46dd8694139d00de9dee9938eafeafe9f5deb5` |
