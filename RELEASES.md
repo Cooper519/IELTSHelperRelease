@@ -88,11 +88,11 @@ Release ID：`463034821`。已正式发布。
 | `使用说明.md` | 1343 | `97e8ed8ff4c38696660ac881c5f4158ed95c8071f02f7a5cb381ea641d990490` |
 | `checksums.txt` | 987 | `44e796b06603fc47738ae53c7b3f8a145d7833c1ace3e94b442fdead30fa407e` |
 
-## 2026-12-01 · 完整按需资源交付（草稿回读中）
+## 2026-12-01 · 完整按需资源交付（已正式发布）
 
 源码仓 `Cooper519/IELTSHelper` 的 `main` 固定提交：`b05da852d57781dd971cc5eeb913a22992e346af`。
 
-每个 GitHub Release 均附单个完整资源 ZIP、轻量包和资源清单。完整包包含五库、全部必需非音频静态文件和公开音频链接；R2 独立保存录音。以下是待回读附件，正式状态和 Asset ID 在核验后补记。
+每个 GitHub Release 均附单个完整资源 ZIP、轻量包和资源清单。完整包包含五库、全部必需非音频静态文件和公开音频链接；R2 独立保存录音。以下附件已通过认证回读，长度与 SHA-256 均一致；程序为 Latest，插件和资源不设为 Latest。
 此前程序 4.0.1、插件 3.0.1 和资源 1.2.5 的全离线/分片候选已被新方案取代，旧标签和已上传附件保留，不作为安装推荐。
 
 ### v4.0.2
@@ -133,3 +133,32 @@ Release ID：`463034821`。已正式发布。
 | `resources-manifest.json` | 692 | `f95a24d7775b022589ca008cd34078a6dcb0f886353f57d99e673490692684e0` |
 | `INSTALL-zh-CN.md` | 1188 | `bd6fac6f90f71406268a21efda2e99fb2f491788307dd90d3fbaab2b927a011a` |
 | `checksums.txt` | 450 | `abbe52ea0fa4ae962aefb907a9ffdb280c10c1a8878a4558f39ba73249048681` |
+
+### 正式附件身份
+
+| Tag | 附件 | Asset ID |
+|---|---|---:|
+| v4.0.2 | `ielts-helper-server-4.0.2-darwin-amd64.zip` | 815960826 |
+| v4.0.2 | `ielts-helper-server-4.0.2-darwin-arm64.zip` | 815963440 |
+| v4.0.2 | `ielts-helper-server-4.0.2-win-amd64.zip` | 815974613 |
+| v4.0.2 | `ielts-resources-1.2.6-db-pack.zip` | 815979082 |
+| v4.0.2 | `ielts-resources-1.2.6-full.zip` | 815990301 |
+| v4.0.2 | `manifest.json` | 816012291 |
+| v4.0.2 | `resources-manifest.json` | 816012777 |
+| v4.0.2 | `server-manifest.json` | 816013358 |
+| v4.0.2 | `INSTALL-zh-CN.md` | 816013953 |
+| v4.0.2 | `checksums.txt` | 816062334 |
+| plugin-v3.0.2 | `ielts-helper-plugin-3.0.2.zip` | 816095302 |
+| plugin-v3.0.2 | `ielts-resources-1.2.6-db-pack.zip` | 816095574 |
+| plugin-v3.0.2 | `ielts-resources-1.2.6-full.zip` | 816096590 |
+| plugin-v3.0.2 | `manifest.json` | 816099037 |
+| plugin-v3.0.2 | `plugin-manifest.json` | 816099223 |
+| plugin-v3.0.2 | `resources-manifest.json` | 816099464 |
+| plugin-v3.0.2 | `INSTALL-zh-CN.md` | 816099724 |
+| plugin-v3.0.2 | `checksums.txt` | 816099905 |
+| resources-v1.2.6 | `ielts-resources-1.2.6-db-pack.zip` | 816100315 |
+| resources-v1.2.6 | `ielts-resources-1.2.6-full.zip` | 816125461 |
+| resources-v1.2.6 | `manifest.json` | 816127948 |
+| resources-v1.2.6 | `resources-manifest.json` | 816128166 |
+| resources-v1.2.6 | `INSTALL-zh-CN.md` | 816128497 |
+| resources-v1.2.6 | `checksums.txt` | 816128790 |
