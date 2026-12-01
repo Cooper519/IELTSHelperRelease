@@ -1,6 +1,6 @@
 # IELTS Helper 下载
 
-[机考程序](https://github.com/Cooper519/IELTSHelperRelease/releases/latest) · [Obsidian 桌面插件](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.0.3) · [完整资源](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/resources-v1.2.6) · [全部版本](https://github.com/Cooper519/IELTSHelperRelease/releases)
+[机考程序](https://github.com/Cooper519/IELTSHelperRelease/releases/latest) · [Obsidian 桌面插件](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.0.4) · [完整资源](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/resources-v1.2.6) · [全部版本](https://github.com/Cooper519/IELTSHelperRelease/releases)
 
 **已有插件**：打开「更新与资源」，选择 **GitHub Release**，在对应组件卡片检查并安装更新。公开附件可以匿名下载；学习进度仍只在你配置的私人同步服务之间传输。
 
