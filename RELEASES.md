@@ -163,7 +163,7 @@ Release ID：`463034821`。已正式发布。
 | resources-v1.2.6 | `INSTALL-zh-CN.md` | 816128497 |
 | resources-v1.2.6 | `checksums.txt` | 816128790 |
 
-## 2026-12-01 · 插件 3.0.3 更新限流修复（草稿回读中）
+## 2026-12-01 · 插件 3.0.3 更新限流修复（已正式发布）
 
 插件固定源码：`Cooper519/IELTSHelper` 的 `main@dce361598ce03ef087fadf3923d6fd62e8c2bd66`；Actions：`46599994814`。
 
@@ -179,3 +179,16 @@ Release ID：`463034821`。已正式发布。
 | `plugin-manifest.json` | 378 | `48279f9b6f39eca5c1acc121bcd31e6ee3f351852d1aa888c976f8eeade6497b` |
 | `resources-manifest.json` | 692 | `f95a24d7775b022589ca008cd34078a6dcb0f886353f57d99e673490692684e0` |
 | `checksums.txt` | 633 | `8f1d7eec6b8ef78e8ffa0a6356e334d79a1d20cac0e8ac0e15148fb18790a657` |
+
+全部附件已认证回读，长度与 SHA-256 一致。Release ID：`464427617`。
+
+| 附件 | Asset ID |
+|---|---:|
+| `ielts-helper-plugin-3.0.3.zip` | 816324635 |
+| `ielts-resources-1.2.6-db-pack.zip` | 816324873 |
+| `ielts-resources-1.2.6-full.zip` | 816325658 |
+| `INSTALL-zh-CN.md` | 816328545 |
+| `manifest.json` | 816328966 |
+| `plugin-manifest.json` | 816329257 |
+| `resources-manifest.json` | 816329555 |
+| `checksums.txt` | 816329887 |
