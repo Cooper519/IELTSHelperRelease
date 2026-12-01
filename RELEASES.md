@@ -107,8 +107,8 @@ Release ID：`463034821`。已正式发布。
 | `manifest.json` | 2192 | `f35aa1b8008f5de0dcc6124e34d0a1ad3dc8074742e6b59c5980503da694c337` |
 | `resources-manifest.json` | 692 | `f95a24d7775b022589ca008cd34078a6dcb0f886353f57d99e673490692684e0` |
 | `server-manifest.json` | 775 | `e1c8951e9c3c7f1989e7a63b18eddd2ab7d33c6ba76b2b2fc6fd6f1cae643858` |
-| `使用说明.md` | 1188 | `bd6fac6f90f71406268a21efda2e99fb2f491788307dd90d3fbaab2b927a011a` |
-| `checksums.txt` | 869 | `b430c9b4db08593d1830edea5fa3938e4e2e036425f4b2ac0937435420473085` |
+| `INSTALL-zh-CN.md` | 1188 | `bd6fac6f90f71406268a21efda2e99fb2f491788307dd90d3fbaab2b927a011a` |
+| `checksums.txt` | 861 | `a3171a7c1068bee1947d8b3edde6a12e47ca983e51b49febebfbd4dae880f612` |
 
 ### plugin-v3.0.2
 
@@ -120,8 +120,8 @@ Release ID：`463034821`。已正式发布。
 | `manifest.json` | 2192 | `f35aa1b8008f5de0dcc6124e34d0a1ad3dc8074742e6b59c5980503da694c337` |
 | `plugin-manifest.json` | 332 | `892cc7d6e346d1a04b3c3b9f94ffef89cd8233b1b59d1e7ed20bc4e504f8ad78` |
 | `resources-manifest.json` | 692 | `f95a24d7775b022589ca008cd34078a6dcb0f886353f57d99e673490692684e0` |
-| `使用说明.md` | 1188 | `bd6fac6f90f71406268a21efda2e99fb2f491788307dd90d3fbaab2b927a011a` |
-| `checksums.txt` | 639 | `c1b52cbcc3d4353049e9a469202282b8c19bf4edf5afc33c21db734de555c192` |
+| `INSTALL-zh-CN.md` | 1188 | `bd6fac6f90f71406268a21efda2e99fb2f491788307dd90d3fbaab2b927a011a` |
+| `checksums.txt` | 633 | `50cd7981b65a80cc7934fcbd9ccf7a5ec8d9122850caadbf0148ddb7dbe821d4` |
 
 ### resources-v1.2.6
 
@@ -131,5 +131,5 @@ Release ID：`463034821`。已正式发布。
 | `ielts-resources-1.2.6-full.zip` | 73331766 | `13622c2c5b1d8a235e8cbfb16420a7bd21b490cba4d01d0191459e6b9d951a40` |
 | `manifest.json` | 2192 | `f35aa1b8008f5de0dcc6124e34d0a1ad3dc8074742e6b59c5980503da694c337` |
 | `resources-manifest.json` | 692 | `f95a24d7775b022589ca008cd34078a6dcb0f886353f57d99e673490692684e0` |
-| `使用说明.md` | 1188 | `bd6fac6f90f71406268a21efda2e99fb2f491788307dd90d3fbaab2b927a011a` |
-| `checksums.txt` | 454 | `331a74778b741cd3fdbbfe2be6c2dad4032f3276f4e3df95dc033884d955df3a` |
+| `INSTALL-zh-CN.md` | 1188 | `bd6fac6f90f71406268a21efda2e99fb2f491788307dd90d3fbaab2b927a011a` |
+| `checksums.txt` | 450 | `abbe52ea0fa4ae962aefb907a9ffdb280c10c1a8878a4558f39ba73249048681` |
