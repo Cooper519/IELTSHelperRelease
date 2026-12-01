@@ -162,3 +162,20 @@ Release ID：`463034821`。已正式发布。
 | resources-v1.2.6 | `resources-manifest.json` | 816128166 |
 | resources-v1.2.6 | `INSTALL-zh-CN.md` | 816128497 |
 | resources-v1.2.6 | `checksums.txt` | 816128790 |
+
+## 2026-12-01 · 插件 3.0.3 更新限流修复（草稿回读中）
+
+插件固定源码：`Cooper519/IELTSHelper` 的 `main@dce361598ce03ef087fadf3923d6fd62e8c2bd66`；Actions：`46599994814`。
+
+公开附件改走直链，保留私仓认证，并提示 GitHub API 限流恢复时间。沿用已验收的完整资源 1.2.6（源码 `b05da852d57781dd971cc5eeb913a22992e346af`），不更新 R2，不改程序 Latest。
+
+| 附件 | 字节数 | SHA-256 |
+|---|---:|---|
+| `ielts-helper-plugin-3.0.3.zip` | 63978 | `f29a94059a5ed59f979fcdbad2f3b10bc784869beac915f6ef2530cb7816255f` |
+| `ielts-resources-1.2.6-db-pack.zip` | 18538768 | `91370d823084c656e22d9e06324d5f3aa335efaf617a48aefb69c4b0afd871d2` |
+| `ielts-resources-1.2.6-full.zip` | 73331766 | `13622c2c5b1d8a235e8cbfb16420a7bd21b490cba4d01d0191459e6b9d951a40` |
+| `INSTALL-zh-CN.md` | 2036 | `fcc020423d3840218cdc5519460a244da4dbcc5072d6578c5d7621d1c93fc5a1` |
+| `manifest.json` | 2619 | `baf482a953b5e01e8fef6b4f493b325e1f25746403e0a3d246f23a4e60c5dc94` |
+| `plugin-manifest.json` | 378 | `48279f9b6f39eca5c1acc121bcd31e6ee3f351852d1aa888c976f8eeade6497b` |
+| `resources-manifest.json` | 692 | `f95a24d7775b022589ca008cd34078a6dcb0f886353f57d99e673490692684e0` |
+| `checksums.txt` | 633 | `8f1d7eec6b8ef78e8ffa0a6356e334d79a1d20cac0e8ac0e15148fb18790a657` |
