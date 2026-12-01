@@ -87,3 +87,49 @@ Release ID：`463034821`。已正式发布。
 | `resources-manifest.json` | 1717 | `7cf5a6dbcbed9249fe8a909180968f6ac62dfb948cc577e722f77c38e7f2b18a` |
 | `使用说明.md` | 1343 | `97e8ed8ff4c38696660ac881c5f4158ed95c8071f02f7a5cb381ea641d990490` |
 | `checksums.txt` | 987 | `44e796b06603fc47738ae53c7b3f8a145d7833c1ace3e94b442fdead30fa407e` |
+
+## 2026-12-01 · 完整按需资源交付（草稿回读中）
+
+源码仓 `Cooper519/IELTSHelper` 的 `main` 固定提交：`b05da852d57781dd971cc5eeb913a22992e346af`。
+
+每个 GitHub Release 均附单个完整资源 ZIP、轻量包和资源清单。完整包包含五库、全部必需非音频静态文件和公开音频链接；R2 独立保存录音。以下是待回读附件，正式状态和 Asset ID 在核验后补记。
+此前程序 4.0.1、插件 3.0.1 和资源 1.2.5 的全离线/分片候选已被新方案取代，旧标签和已上传附件保留，不作为安装推荐。
+
+### v4.0.2
+
+| 附件 | 字节数 | SHA-256 |
+|---|---:|---|
+| `ielts-helper-server-4.0.2-darwin-amd64.zip` | 6364361 | `4ff0a1dfeb035a7f6c5f5855c42050c7b72d24fe9768df94b5a67296b884f6e6` |
+| `ielts-helper-server-4.0.2-darwin-arm64.zip` | 5846434 | `5731fbeaaac1509e9c4ed817b4f19550bc971edf2c44454d68dbc9a6c0d4cf46` |
+| `ielts-helper-server-4.0.2-win-amd64.zip` | 6419544 | `595de4e12ec56edd9959ca5f283ea47d63176339758eab1a053afee9bf819d78` |
+| `ielts-resources-1.2.6-db-pack.zip` | 18538768 | `91370d823084c656e22d9e06324d5f3aa335efaf617a48aefb69c4b0afd871d2` |
+| `ielts-resources-1.2.6-full.zip` | 73331766 | `13622c2c5b1d8a235e8cbfb16420a7bd21b490cba4d01d0191459e6b9d951a40` |
+| `manifest.json` | 2192 | `f35aa1b8008f5de0dcc6124e34d0a1ad3dc8074742e6b59c5980503da694c337` |
+| `resources-manifest.json` | 692 | `f95a24d7775b022589ca008cd34078a6dcb0f886353f57d99e673490692684e0` |
+| `server-manifest.json` | 775 | `e1c8951e9c3c7f1989e7a63b18eddd2ab7d33c6ba76b2b2fc6fd6f1cae643858` |
+| `使用说明.md` | 1188 | `bd6fac6f90f71406268a21efda2e99fb2f491788307dd90d3fbaab2b927a011a` |
+| `checksums.txt` | 869 | `b430c9b4db08593d1830edea5fa3938e4e2e036425f4b2ac0937435420473085` |
+
+### plugin-v3.0.2
+
+| 附件 | 字节数 | SHA-256 |
+|---|---:|---|
+| `ielts-helper-plugin-3.0.2.zip` | 63750 | `236cba99eb15131d00daf1c4eeb469a912048a4923367e98f1192b68ce94183b` |
+| `ielts-resources-1.2.6-db-pack.zip` | 18538768 | `91370d823084c656e22d9e06324d5f3aa335efaf617a48aefb69c4b0afd871d2` |
+| `ielts-resources-1.2.6-full.zip` | 73331766 | `13622c2c5b1d8a235e8cbfb16420a7bd21b490cba4d01d0191459e6b9d951a40` |
+| `manifest.json` | 2192 | `f35aa1b8008f5de0dcc6124e34d0a1ad3dc8074742e6b59c5980503da694c337` |
+| `plugin-manifest.json` | 332 | `892cc7d6e346d1a04b3c3b9f94ffef89cd8233b1b59d1e7ed20bc4e504f8ad78` |
+| `resources-manifest.json` | 692 | `f95a24d7775b022589ca008cd34078a6dcb0f886353f57d99e673490692684e0` |
+| `使用说明.md` | 1188 | `bd6fac6f90f71406268a21efda2e99fb2f491788307dd90d3fbaab2b927a011a` |
+| `checksums.txt` | 639 | `c1b52cbcc3d4353049e9a469202282b8c19bf4edf5afc33c21db734de555c192` |
+
+### resources-v1.2.6
+
+| 附件 | 字节数 | SHA-256 |
+|---|---:|---|
+| `ielts-resources-1.2.6-db-pack.zip` | 18538768 | `91370d823084c656e22d9e06324d5f3aa335efaf617a48aefb69c4b0afd871d2` |
+| `ielts-resources-1.2.6-full.zip` | 73331766 | `13622c2c5b1d8a235e8cbfb16420a7bd21b490cba4d01d0191459e6b9d951a40` |
+| `manifest.json` | 2192 | `f35aa1b8008f5de0dcc6124e34d0a1ad3dc8074742e6b59c5980503da694c337` |
+| `resources-manifest.json` | 692 | `f95a24d7775b022589ca008cd34078a6dcb0f886353f57d99e673490692684e0` |
+| `使用说明.md` | 1188 | `bd6fac6f90f71406268a21efda2e99fb2f491788307dd90d3fbaab2b927a011a` |
+| `checksums.txt` | 454 | `331a74778b741cd3fdbbfe2be6c2dad4032f3276f4e3df95dc033884d955df3a` |
