@@ -225,36 +225,38 @@ R2 备用更新源已通过免费额度门禁，于 2026-12-01 同步插件 3.0.
 | `resources-manifest.json` | 816549392 |
 | `checksums.txt` | 816549743 |
 
-## 2026-12-02 · 练习复盘与宿主同步更新
+## 2026-12-02 · 练习复盘与宿主同步更新（已正式发布）
 
 固定源码：`Cooper519/IELTSHelper` 的 `main@62c5f9e1a39298e86d1abeb7d33644d30da96b9d`。
 
-程序 4.0.3 与插件 3.0.5 的在线构建、组件回归、包体及来源审计均已通过。以下附件进入草稿回读阶段，通过认证回读后再正式发布；资源继续使用 1.2.6，不重复挂载资源附件。R2、BRAT 和 Worker 不更新。
+程序 4.0.3 与插件 3.0.5 的在线构建、组件回归、包体及本地来源审计通过。共 12 件附件已在草稿阶段认证下载，长度与 SHA-256 全部一致后转正式。资源继续使用 1.2.6，不重复挂载资源附件。R2、BRAT 和 Worker 未更新。
 
-### v4.0.3
+### [v4.0.3](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/v4.0.3)
 
-Actions：`46818094044`。
+Release ID：`465866004`；正式发布时间：`2026-12-02T05:45:05Z`；Actions：`46818094044`。程序设为 Latest。
 
-| 附件 | 字节数 | SHA-256 |
-|---|---:|---|
-| `build-provenance.json` | 874 | `cece62353a915cafc186dcfe49ada0285de9cff8365f313af5dede5859b270ad` |
-| `checksums.txt` | 412 | `4ddf6a87e79b41468f6dd663b1b1435b0cac1bdd61ab08ca0b972f23b2bd1292` |
-| `ielts-helper-server-4.0.3-darwin-amd64.zip` | 6437262 | `fa508e1ef90287513e5dba8aef88b885f0c70694cd41c7cd6ba672d9ae5443d0` |
-| `ielts-helper-server-4.0.3-darwin-arm64.zip` | 5919741 | `225e2d9105cc6a6d02519189483f066edf19a3b633b866d85c50257ad49d00f6` |
-| `ielts-helper-server-4.0.3-win-amd64.zip` | 6491257 | `5ef3ed902306600a595096da9cbd2e9215dcc5535b10bd4984e353eea55a6133` |
-| `manifest.json` | 5875 | `8c64188ad1716d74e8e47dcdc259b130174d09686a5f24d9c4be69fb0750b0ba` |
-| `server-manifest.json` | 847 | `aadaa05573f501ecce6436cc6a88377c577e6f035b4d2d62cfbb1f590dfc43f3` |
+| 附件 | Asset ID | 字节数 | SHA-256 |
+|---|---:|---:|---|
+| `build-provenance.json` | 820806895 | 874 | `cece62353a915cafc186dcfe49ada0285de9cff8365f313af5dede5859b270ad` |
+| `checksums.txt` | 820806902 | 412 | `4ddf6a87e79b41468f6dd663b1b1435b0cac1bdd61ab08ca0b972f23b2bd1292` |
+| `ielts-helper-server-4.0.3-darwin-amd64.zip` | 820806894 | 6437262 | `fa508e1ef90287513e5dba8aef88b885f0c70694cd41c7cd6ba672d9ae5443d0` |
+| `ielts-helper-server-4.0.3-darwin-arm64.zip` | 820806893 | 5919741 | `225e2d9105cc6a6d02519189483f066edf19a3b633b866d85c50257ad49d00f6` |
+| `ielts-helper-server-4.0.3-win-amd64.zip` | 820806918 | 6491257 | `5ef3ed902306600a595096da9cbd2e9215dcc5535b10bd4984e353eea55a6133` |
+| `manifest.json` | 820807371 | 5875 | `8c64188ad1716d74e8e47dcdc259b130174d09686a5f24d9c4be69fb0750b0ba` |
+| `server-manifest.json` | 820807373 | 847 | `aadaa05573f501ecce6436cc6a88377c577e6f035b4d2d62cfbb1f590dfc43f3` |
 
-### plugin-v3.0.5
+### [plugin-v3.0.5](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.0.5)
 
-Actions：`46818098500`。
+Release ID：`465866215`；正式发布时间：`2026-12-02T05:45:02Z`；Actions：`46818098500`。插件不设为 Latest。
 
-| 附件 | 字节数 | SHA-256 |
-|---|---:|---|
-| `build-provenance.json` | 504 | `c0e5dec30b6d3294c2ea2c9ea1036fcb21d70ddff1c3aa4f6de8dc4a3ed29727` |
-| `checksums.txt` | 184 | `41d58c8e5849aab4309a1acf14439e790c278ce85e8dd0e38478e5eae9c4814a` |
-| `ielts-helper-plugin-3.0.5.zip` | 65617 | `ddab8e532a0b2650bacf84a0e9fcfddbe286667f4fa921d365f76aafbebe8009` |
-| `manifest.json` | 5875 | `8c64188ad1716d74e8e47dcdc259b130174d09686a5f24d9c4be69fb0750b0ba` |
-| `plugin-manifest.json` | 401 | `bd58e6a3b0da3c0bfab25726634fbebc07530eac3187b0745a15ddd16f7c056b` |
+| 附件 | Asset ID | 字节数 | SHA-256 |
+|---|---:|---:|---|
+| `build-provenance.json` | 820807722 | 504 | `c0e5dec30b6d3294c2ea2c9ea1036fcb21d70ddff1c3aa4f6de8dc4a3ed29727` |
+| `checksums.txt` | 820807729 | 184 | `41d58c8e5849aab4309a1acf14439e790c278ce85e8dd0e38478e5eae9c4814a` |
+| `ielts-helper-plugin-3.0.5.zip` | 820807723 | 65617 | `ddab8e532a0b2650bacf84a0e9fcfddbe286667f4fa921d365f76aafbebe8009` |
+| `manifest.json` | 820807724 | 5875 | `8c64188ad1716d74e8e47dcdc259b130174d09686a5f24d9c4be69fb0750b0ba` |
+| `plugin-manifest.json` | 820807725 | 401 | `bd58e6a3b0da3c0bfab25726634fbebc07530eac3187b0745a15ddd16f7c056b` |
 
 聚合清单保留所有正式版本并补齐此前遗漏的程序 4.0.0、插件 3.0.0 和 3.0.3；不加入历史草稿。
+
+发布后匿名读取两份组件清单和聚合清单通过。正式插件在 Windows 临时宿主中匿名检查更新，发现程序 4.0.3、插件 3.0.5、资源 1.2.6，并连续下载安装插件和程序。测试仅使用临时 Vault 与合成五库，不操作真实学习数据。
