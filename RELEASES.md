@@ -2,6 +2,41 @@
 
 本页列出正式版本、固定源码提交及已回读附件的 SHA-256。
 
+## 2026-12-02 · 单文件安装与 Vault 快照接续
+
+固定源码：`Cooper519/IELTSHelper` 的 `main@fec7398b39e78d0b255b54c6ae4fc158cec6a9d0`。程序在线构建 `46879907321`；插件在线构建 `46881114993`。整合包组合三平台程序和正式资源 `resources-v1.2.6` 的完整按需 ZIP。
+
+下列是经本地校验的待发布附件；正式下载入口和 Asset ID 在草稿回读通过后补记。
+
+### `v4.0.4`
+
+| 附件 | 字节数 | SHA-256 |
+|---|---:|---|
+| `build-provenance.json` | 874 | `f2c4935502cdc999bb07e4c0d830d75283d1bcc70629c574d578d6c73ca95128` |
+| `checksums.txt` | 412 | `ce32bdc855bdf603ab97905a8a606aad40939b6a4dbafdf5231bda67e8de1b3e` |
+| `ielts-helper-server-4.0.4-darwin-amd64.zip` | 6446845 | `f80b6081c23a6f7719153ee2998c04be3f03076fc41fc019f781da6dd1ae17ff` |
+| `ielts-helper-server-4.0.4-darwin-arm64.zip` | 5924811 | `bf200cf40a1970c1f67ad084023ced637e71444d6a0fdeae3a3530a6b559df4a` |
+| `ielts-helper-server-4.0.4-win-amd64.zip` | 6500443 | `96e3d35535f4a21d885cbd0c15053be27d992abf17ed0ae9c0fe40b3aeb60d5f` |
+| `manifest.json` | 7155 | `1b67be40ec98077f6dd39ff40b9931d98dec45f5c30f6708342d2722402de176` |
+| `server-manifest.json` | 787 | `ea25f1cc0d9ad42f7c29abe852fea5390395bce27950657a1470619e98d14774` |
+
+### `plugin-v3.0.6`
+
+| 附件 | 字节数 | SHA-256 |
+|---|---:|---|
+| `build-provenance.json` | 504 | `9b9206b29e8cfa649ded9f1064acc1c6f489cdb0b228d863c874bca528c17eb8` |
+| `checksums.txt` | 184 | `1ff7e927a80502ba4354d4b636596d7bdc7aa26f180a28e3612e57ba92ea8e4a` |
+| `ielts-helper-plugin-3.0.6.zip` | 78681 | `ebdffff800f77169e3ea36acf85577477af7b42ea44aa58c34feee7b4922f2f1` |
+| `manifest.json` | 7155 | `1b67be40ec98077f6dd39ff40b9931d98dec45f5c30f6708342d2722402de176` |
+| `plugin-manifest.json` | 347 | `0ae1970c6f6356b6ddcb1f230dbac07a91a872a824951d634c79c2ffe29113b4` |
+
+### `offline-4.0.4-resources-1.2.6`
+
+| 附件 | 字节数 | SHA-256 |
+|---|---:|---|
+| `checksums.txt` | 113 | `2bb3d65fb9a1b439eaedcd734a4d578528d311c8c46725bfa11e5bc6615975c1` |
+| `ielts-helper-offline-4.0.4-resources-1.2.6.zip` | 92211754 | `0f0c3160b2201ddd9af617a725107ec51d355c35f43fc4f069ccdd5a9bfc499a` |
+
 ## 2026-11-30 · 机考引擎和 Obsidian 插件
 
 源码仓 `Cooper519/IELTSHelper` 的 `main` 固定提交：`114ae38b2f596249f66bf8dc78131ed4f8ce3aa8`。
@@ -28,11 +63,11 @@ Release ID：`463034821`。已正式发布。
 | `ielts-helper-plugin-3.0.0.zip` | 811619663 | 62933 | `fb350d8e059e71780bfa6db841ca3514ca9935fe4f9d93af20055b1e229c7bc9` |
 | `plugin-manifest.json` | 811619666 | 401 | `bc362d6b1315af45560eb93e71972873b74261716493572a73f48a7e725a7974` |
 
-## 2026-12-01 · 完整离线资源交付（草稿回读中）
+## 2026-12-01 · 分片候选（已撤回，未正式发布）
 
 源码仓 `Cooper519/IELTSHelper` 的 `main` 固定提交：`1f4d1b49b18d96a245ba25e8c854fc0211804db0`。
 
-完整 ZIP 由 R2 提供；每个 GitHub Release 附同一 ZIP 的全部无损分片、重组器与资源清单。以下是待回读附件，正式状态和 Asset ID 在核验后补记。
+以下是当时分片方案的候选清单，仅作追溯。该方案未转正，已由正式按需资源 1.2.6 取代。2026-12-02 已清除过期草稿及下列三个废弃标签。
 
 ### v4.0.1
 
@@ -93,7 +128,7 @@ Release ID：`463034821`。已正式发布。
 源码仓 `Cooper519/IELTSHelper` 的 `main` 固定提交：`b05da852d57781dd971cc5eeb913a22992e346af`。
 
 每个 GitHub Release 均附单个完整资源 ZIP、轻量包和资源清单。完整包包含五库、全部必需非音频静态文件和公开音频链接；R2 独立保存录音。以下附件已通过认证回读，长度与 SHA-256 均一致；程序为 Latest，插件和资源不设为 Latest。
-此前程序 4.0.1、插件 3.0.1 和资源 1.2.5 的全离线/分片候选已被新方案取代，旧标签和已上传附件保留，不作为安装推荐。
+此前程序 4.0.1、插件 3.0.1 和资源 1.2.5 的全离线/分片候选已被新方案取代，这些历史候选未转正，相关草稿和标签已于 2026-12-02 清理。
 
 ### v4.0.2
 
