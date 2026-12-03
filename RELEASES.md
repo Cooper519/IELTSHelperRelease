@@ -4,45 +4,55 @@
 
 ## 2026-12-03 · 复盘回写、精听与作文题库
 
-固定源码：`Cooper519/IELTSHelper main@f88cf2e0cca0ce09ce365e14a51665ad2915a10e`。程序构建 `47075308625`，插件构建 `47075317748`；资源由同一提交的隔离工坊构建。下列摘要用于草稿回读。
+固定源码：`Cooper519/IELTSHelper main@f88cf2e0cca0ce09ce365e14a51665ad2915a10e`；[程序构建](https://github.com/Cooper519/IELTSHelper/actions/runs/47075308625)、[插件构建](https://github.com/Cooper519/IELTSHelper/actions/runs/47075317748)。资源 1.2.7 由同一提交的隔离工坊构建。四个 annotated tag 均指向本仓 `d0a21d080cbc50b8453a0d07af8ed1d4284cdec7`。
+
+转正前按 Asset ID 认证下载全部 18 个附件，逐件核对字节数和 SHA-256。只有程序为官方 Latest；BRAT 安装三文件与官方插件 ZIP 逐字节一致。
+
+| 交付 | Release ID | 正式发布时间（UTC） |
+|---|---:|---|
+| [IELTS Helper · 程序 4.0.5](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/v4.0.5) | 467525953 | 2026-12-03T10:29:45Z |
+| [IELTS Helper · 插件 3.0.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.0.7) | 467526076 | 2026-12-03T10:27:38Z |
+| [IELTS Helper · 资源 1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/resources-v1.2.7) | 467526222 | 2026-12-03T10:27:32Z |
+| [IELTS Helper · 离线整合包（程序 4.0.5／资源 1.2.7）](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/offline-4.0.5-resources-1.2.7) | 467527343 | 2026-12-03T10:27:43Z |
+| [BRAT 3.0.7](https://github.com/Cooper519/Helper_mod/releases/tag/3.0.7) | 467576129 | 2026-12-03T10:28:08Z |
 
 ### [v4.0.5](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/v4.0.5)
 
-| 附件 | 字节 | SHA-256 |
-|---|---:|---|
-| `build-provenance.json` | 874 | `b8beee10411e829fd07b69eee417ced9dd5249353151f6766da0f84f6a75a15d` |
-| `checksums.txt` | 412 | `47e9aca8cce842e36e596f36fdf4ec4b3cb4396359af24b5be2a653f3434b8df` |
-| `ielts-helper-server-4.0.5-darwin-amd64.zip` | 6447404 | `16dc9411863df2d82edcf1b6e87808a5b5cf912e5081d0cb9f95d5136cb72a7c` |
-| `ielts-helper-server-4.0.5-darwin-arm64.zip` | 5926865 | `970c98481f3d9c0ffa178384f94ef8da619f8433d792908f08b128d19595af8c` |
-| `ielts-helper-server-4.0.5-win-amd64.zip` | 6502624 | `950ee9702747dee98ea9ce571ebf19b32b9bbb4bd4e2f7e6a6967e74ae0a7131` |
-| `manifest.json` | 9287 | `631e0461414572a4cf032db70ea4cb5f9df1f4fd63298d85a01bab40c304791b` |
-| `server-manifest.json` | 814 | `9ba1460a2d02697f9f61c7d075440d7cf51fee6d90c11630bba8e1814d0b8e06` |
+| 附件 | Asset ID | 字节 | SHA-256 |
+|---|---:|---:|---|
+| `build-provenance.json` | 826535095 | 874 | `b8beee10411e829fd07b69eee417ced9dd5249353151f6766da0f84f6a75a15d` |
+| `checksums.txt` | 826535175 | 412 | `47e9aca8cce842e36e596f36fdf4ec4b3cb4396359af24b5be2a653f3434b8df` |
+| `ielts-helper-server-4.0.5-darwin-amd64.zip` | 826535063 | 6447404 | `16dc9411863df2d82edcf1b6e87808a5b5cf912e5081d0cb9f95d5136cb72a7c` |
+| `ielts-helper-server-4.0.5-darwin-arm64.zip` | 826535137 | 5926865 | `970c98481f3d9c0ffa178384f94ef8da619f8433d792908f08b128d19595af8c` |
+| `ielts-helper-server-4.0.5-win-amd64.zip` | 826535067 | 6502624 | `950ee9702747dee98ea9ce571ebf19b32b9bbb4bd4e2f7e6a6967e74ae0a7131` |
+| `manifest.json` | 826535228 | 9287 | `631e0461414572a4cf032db70ea4cb5f9df1f4fd63298d85a01bab40c304791b` |
+| `server-manifest.json` | 826535266 | 814 | `9ba1460a2d02697f9f61c7d075440d7cf51fee6d90c11630bba8e1814d0b8e06` |
 
 ### [plugin-v3.0.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.0.7)
 
-| 附件 | 字节 | SHA-256 |
-|---|---:|---|
-| `build-provenance.json` | 504 | `f1d461586fcfa3dae2922c7cbd69ba9061ec05199432e01968f389690a0cf28d` |
-| `checksums.txt` | 184 | `aaf93ec80abe1f988a11b84d1c5c250e3adf8d23f2abe837b68d4868dac53060` |
-| `ielts-helper-plugin-3.0.7.zip` | 78807 | `d028db76c9727c7574cbbcf630f135dc5ec0d0adb2eb50b29de9aab551454a39` |
-| `manifest.json` | 9287 | `631e0461414572a4cf032db70ea4cb5f9df1f4fd63298d85a01bab40c304791b` |
-| `plugin-manifest.json` | 381 | `992a0d191bc23234d353094d84f807165f021e476e7759017f453744dfb178ec` |
+| 附件 | Asset ID | 字节 | SHA-256 |
+|---|---:|---:|---|
+| `build-provenance.json` | 826535339 | 504 | `f1d461586fcfa3dae2922c7cbd69ba9061ec05199432e01968f389690a0cf28d` |
+| `checksums.txt` | 826535296 | 184 | `aaf93ec80abe1f988a11b84d1c5c250e3adf8d23f2abe837b68d4868dac53060` |
+| `ielts-helper-plugin-3.0.7.zip` | 826535294 | 78807 | `d028db76c9727c7574cbbcf630f135dc5ec0d0adb2eb50b29de9aab551454a39` |
+| `manifest.json` | 826535313 | 9287 | `631e0461414572a4cf032db70ea4cb5f9df1f4fd63298d85a01bab40c304791b` |
+| `plugin-manifest.json` | 826535330 | 381 | `992a0d191bc23234d353094d84f807165f021e476e7759017f453744dfb178ec` |
 
 ### [resources-v1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/resources-v1.2.7)
 
-| 附件 | 字节 | SHA-256 |
-|---|---:|---|
-| `checksums.txt` | 199 | `bf52590f7e0c6ccfa3e9a479875c547b1d5a2757efef3c09dcc6169b5a149aba` |
-| `ielts-resources-1.2.7-db-pack.zip` | 18842021 | `eeccb0dd9a6c20fa848ee65aaba1687f1a293f4d531df0afd76e2333007b3882` |
-| `ielts-resources-1.2.7-full.zip` | 127285936 | `f8709f53257fca07da2f2cd9a2d9b939e7a7d93dd0bea23b8db10ac91fd88484` |
-| `resources-manifest.json` | 619 | `957ee50ee76b2ac86186a8b9005ca0d8ba188cc007398e79a7832b27ce1a209d` |
+| 附件 | Asset ID | 字节 | SHA-256 |
+|---|---:|---:|---|
+| `checksums.txt` | 826536770 | 199 | `bf52590f7e0c6ccfa3e9a479875c547b1d5a2757efef3c09dcc6169b5a149aba` |
+| `ielts-resources-1.2.7-db-pack.zip` | 826536750 | 18842021 | `eeccb0dd9a6c20fa848ee65aaba1687f1a293f4d531df0afd76e2333007b3882` |
+| `ielts-resources-1.2.7-full.zip` | 826575969 | 127285936 | `f8709f53257fca07da2f2cd9a2d9b939e7a7d93dd0bea23b8db10ac91fd88484` |
+| `resources-manifest.json` | 826536683 | 619 | `957ee50ee76b2ac86186a8b9005ca0d8ba188cc007398e79a7832b27ce1a209d` |
 
 ### [offline-4.0.5-resources-1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/offline-4.0.5-resources-1.2.7)
 
-| 附件 | 字节 | SHA-256 |
-|---|---:|---|
-| `checksums.txt` | 113 | `e5b5ec8f79082c36107c8cdd20566176d2a18c526071bcf446e377071dcbe69e` |
-| `ielts-helper-offline-4.0.5-resources-1.2.7.zip` | 146172850 | `1df4c7530a356734c89265b8d0e18e7f6545c59c7c19266b83962613b3bbab0d` |
+| 附件 | Asset ID | 字节 | SHA-256 |
+|---|---:|---:|---|
+| `checksums.txt` | 826546022 | 113 | `e5b5ec8f79082c36107c8cdd20566176d2a18c526071bcf446e377071dcbe69e` |
+| `ielts-helper-offline-4.0.5-resources-1.2.7.zip` | 826588228 | 146172850 | `1df4c7530a356734c89265b8d0e18e7f6545c59c7c19266b83962613b3bbab0d` |
 
 ## 2026-12-02 · 单文件安装与 Vault 快照接续
 
