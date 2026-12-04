@@ -2,6 +2,32 @@
 
 本页列出正式版本、固定源码提交及已回读附件的 SHA-256。
 
+## 2026-12-04 · 练习记录、精听与插件同步
+
+固定源码：`Cooper519/IELTSHelper main@f9604792505f430d7a9f523866401ecbdd06608f`。[程序构建](https://github.com/Cooper519/IELTSHelper/actions/runs/47313162162) · [插件构建](https://github.com/Cooper519/IELTSHelper/actions/runs/47313170125)。题库沿用正式资源 1.2.7。下列摘要用于草稿回读。
+
+### [v4.0.6](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/v4.0.6)
+
+| 附件 | 字节 | SHA-256 |
+|---|---:|---|
+| `build-provenance.json` | 874 | `24dab4b00a0904da782aef0b406d04a96a2bf56975b357c5fd40595c25d69327` |
+| `checksums.txt` | 412 | `1c4f6adbb63316f2643bf7e03724f753efc7470b55d774bdfff8d13462980e57` |
+| `ielts-helper-server-4.0.6-darwin-amd64.zip` | 6455222 | `e5e06f5f26b6da1ceccb56eb54f9f62d9242d7f6a54807ced5e56efb2f7598f4` |
+| `ielts-helper-server-4.0.6-darwin-arm64.zip` | 5933853 | `221a38b311625c15f5f5bde7270439fd7ecd381daacead2691f077123a1272b1` |
+| `ielts-helper-server-4.0.6-win-amd64.zip` | 6510647 | `ad657d4a0397cd8d83ee76cd1ff49d0f723f893a7b2960ee3904ec5ba9dec928` |
+| `manifest.json` | 10726 | `0149b529318974b153d591fd323ec74e3e28870c96eec7c4e807976ee68c2578` |
+| `server-manifest.json` | 865 | `b8624f6b5f13f4f9f75c7d427675d45303083640029d6507dbeb60dc17079863` |
+
+### [plugin-v3.0.8](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.0.8)
+
+| 附件 | 字节 | SHA-256 |
+|---|---:|---|
+| `build-provenance.json` | 504 | `0380557810d752a4289dbec875fac6902a7f580a7149fa500c12aa281a8daa7b` |
+| `checksums.txt` | 184 | `628d919f12ac6a30d001aa6b5c23abf3c3e56b23871e337252c1de3ea5ae5d41` |
+| `ielts-helper-plugin-3.0.8.zip` | 80603 | `88980b81db16db6048c2bd272eb76299dd595c663f729f44a98b7cd661395c9d` |
+| `manifest.json` | 10726 | `0149b529318974b153d591fd323ec74e3e28870c96eec7c4e807976ee68c2578` |
+| `plugin-manifest.json` | 428 | `cf307ca67b991722dcf4cf061e1e9efa5cb1a8fc6bcfc59e9283609ec5634ed0` |
+
 ## 2026-12-03 · 复盘回写、精听与作文题库
 
 固定源码：`Cooper519/IELTSHelper main@f88cf2e0cca0ce09ce365e14a51665ad2915a10e`；[程序构建](https://github.com/Cooper519/IELTSHelper/actions/runs/47075308625)、[插件构建](https://github.com/Cooper519/IELTSHelper/actions/runs/47075317748)。资源 1.2.7 由同一提交的隔离工坊构建。四个 annotated tag 均指向本仓 `d0a21d080cbc50b8453a0d07af8ed1d4284cdec7`。
