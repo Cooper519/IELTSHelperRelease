@@ -1,6 +1,6 @@
 # IELTS Helper 下载
 
-**已安装插件？** 在 IELTS Helper「更新与资源」中选择 **GitHub Release**，点「检查更新」。先安装插件 **3.0.8**，到 Obsidian「设置 → 第三方插件」关闭再启用 IELTS Helper，然后安装引擎 **4.0.6**。如果当前版本旁已经显示「待重载」，先重载一次再检查。已装题库 **1.2.7** 不用重下。
+**已安装插件？** 如果当前版本旁显示「待重载」，先到 Obsidian「设置 → 第三方插件」关闭再启用 IELTS Helper。在插件的「更新与资源 → 切换下载源」选择 **GitHub 官方源**，点「检查更新」。安装插件 **3.0.8** 后重载，再安装引擎 **4.0.6**。已装题库 **1.2.7** 不用重下。
 
 **首次安装：** [下载官方插件 3.0.8](https://github.com/Cooper519/IELTSHelperRelease/releases/download/plugin-v3.0.8/ielts-helper-plugin-3.0.8.zip)，将 ZIP 中的 `main.js`、`manifest.json`、`styles.css` 放入 Vault 的 `.obsidian/plugins/ielts-helper/`，在 Obsidian 桌面版启用插件。初始化向导中选 **GitHub Release**，安装本机引擎及完整题库。录音首次播放时联网获取，成功后缓存。若旧插件因残留锁无法更新，先退出 Obsidian，再用 ZIP 覆盖这三个插件文件；不要删除学习库。
 
