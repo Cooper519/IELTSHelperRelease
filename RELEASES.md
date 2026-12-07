@@ -4,19 +4,25 @@
 
 ## 2026-12-07 · 复盘题面、语境播报与听写日报
 
-固定源码：`Cooper519/IELTSHelper main@2647c415a5a602d42652feb7c612d7c605471b04`。[程序构建](https://github.com/Cooper519/IELTSHelper/actions/runs/47759605418)。插件沿用[正式插件 3.0.8](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.0.8)，题库沿用[正式资源 1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/resources-v1.2.7)。下列摘要用于草稿回读。
+固定源码：`Cooper519/IELTSHelper main@2647c415a5a602d42652feb7c612d7c605471b04`。[程序构建](https://github.com/Cooper519/IELTSHelper/actions/runs/47759605418)。本次 annotated tag 指向本仓 `430ce49321205c9da684c1293045a4b97ab9fcf2`；插件沿用[正式插件 3.0.8](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.0.8)，题库沿用[正式资源 1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/resources-v1.2.7)。
+
+转正前按 Asset ID 认证下载全部 7 个附件，逐件核对字节数与 SHA-256。程序 4.0.7 为 Latest。
+
+| 交付 | Release ID | 正式发布时间（UTC） |
+|---|---:|---|
+| [IELTS Helper · 程序 4.0.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/v4.0.7) | 471876242 | 2026-12-07T06:08:08Z |
 
 ### [v4.0.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/v4.0.7)
 
-| 附件 | 字节 | SHA-256 |
-|---|---:|---|
-| `build-provenance.json` | 874 | `c12e22f1fbe04cfc8a82812e70e59ab8416e9608c9906ea2e55add9e9f95252e` |
-| `checksums.txt` | 412 | `5667fa092de18005ef735bc1b58f7915f18602c38e1d386716db9698bd3b0d9f` |
-| `ielts-helper-server-4.0.7-darwin-amd64.zip` | 6483354 | `1b361878ff2e82980b81291e695084182b0ab2f24cf7a1d3fdd8b52675ed44db` |
-| `ielts-helper-server-4.0.7-darwin-arm64.zip` | 5960474 | `30a35e1f8c4b90c7245893133c33b22a5003cb4da24b989e8e06b8993cb21c67` |
-| `ielts-helper-server-4.0.7-win-amd64.zip` | 6540065 | `6744ab7ef363ef2de901440afe0b0b4d51384e43665e53e2207682087720f422` |
-| `manifest.json` | 11699 | `5d17c838a9c70fd6372f79245ae2fa1b665e5e4fa06a953bc00b9cad6d5ea29a` |
-| `server-manifest.json` | 876 | `cf19aba603ed18c434c7069fe0025619d0cab22921dccf31c7d3e95d68bad42c` |
+| 附件 | Asset ID | 字节 | SHA-256 |
+|---|---:|---:|---|
+| `build-provenance.json` | 844145540 | 874 | `c12e22f1fbe04cfc8a82812e70e59ab8416e9608c9906ea2e55add9e9f95252e` |
+| `checksums.txt` | 844145669 | 412 | `5667fa092de18005ef735bc1b58f7915f18602c38e1d386716db9698bd3b0d9f` |
+| `ielts-helper-server-4.0.7-darwin-amd64.zip` | 844145571 | 6483354 | `1b361878ff2e82980b81291e695084182b0ab2f24cf7a1d3fdd8b52675ed44db` |
+| `ielts-helper-server-4.0.7-darwin-arm64.zip` | 844145581 | 5960474 | `30a35e1f8c4b90c7245893133c33b22a5003cb4da24b989e8e06b8993cb21c67` |
+| `ielts-helper-server-4.0.7-win-amd64.zip` | 844145536 | 6540065 | `6744ab7ef363ef2de901440afe0b0b4d51384e43665e53e2207682087720f422` |
+| `manifest.json` | 844145665 | 11699 | `5d17c838a9c70fd6372f79245ae2fa1b665e5e4fa06a953bc00b9cad6d5ea29a` |
+| `server-manifest.json` | 844145720 | 876 | `cf19aba603ed18c434c7069fe0025619d0cab22921dccf31c7d3e95d68bad42c` |
 
 ## 2026-12-04 · 练习记录、精听与插件同步
 
