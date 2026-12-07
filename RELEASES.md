@@ -24,6 +24,13 @@
 | `manifest.json` | 844145665 | 11699 | `5d17c838a9c70fd6372f79245ae2fa1b665e5e4fa06a953bc00b9cad6d5ea29a` |
 | `server-manifest.json` | 844145720 | 876 | `cf19aba603ed18c434c7069fe0025619d0cab22921dccf31c7d3e95d68bad42c` |
 
+### [offline-4.0.7-resources-1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/offline-4.0.7-resources-1.2.7)
+
+| 附件 | 字节 | SHA-256 |
+|---|---:|---|
+| `checksums.txt` | 113 | `6694a732d7456116d48c78a5dc2bf9154d335a172d7f4e4b02cbb6291269b4de` |
+| `ielts-helper-offline-4.0.7-resources-1.2.7.zip` | 146282262 | `5539408803f8c7620135f4acc0e934dd1801f130538c6d9f0b008207049e8ce8` |
+
 ## 2026-12-04 · 练习记录、精听与插件同步
 
 固定源码：`Cooper519/IELTSHelper main@f9604792505f430d7a9f523866401ecbdd06608f`。[程序构建](https://github.com/Cooper519/IELTSHelper/actions/runs/47313162162) · [插件构建](https://github.com/Cooper519/IELTSHelper/actions/runs/47313170125)。本次 annotated tag 指向本仓 `210afc23193e3e035992099487d08398267bd270`；题库沿用[正式资源 1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/resources-v1.2.7)。
