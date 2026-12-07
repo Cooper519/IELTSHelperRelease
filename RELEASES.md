@@ -11,6 +11,7 @@
 | 交付 | Release ID | 正式发布时间（UTC） |
 |---|---:|---|
 | [IELTS Helper · 程序 4.0.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/v4.0.7) | 471876242 | 2026-12-07T06:08:08Z |
+| [IELTS Helper · 离线整合包（程序 4.0.7／资源 1.2.7）](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/offline-4.0.7-resources-1.2.7) | 471900901 | 2026-12-07T06:52:48Z |
 
 ### [v4.0.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/v4.0.7)
 
@@ -26,10 +27,10 @@
 
 ### [offline-4.0.7-resources-1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/offline-4.0.7-resources-1.2.7)
 
-| 附件 | 字节 | SHA-256 |
-|---|---:|---|
-| `checksums.txt` | 113 | `6694a732d7456116d48c78a5dc2bf9154d335a172d7f4e4b02cbb6291269b4de` |
-| `ielts-helper-offline-4.0.7-resources-1.2.7.zip` | 146282262 | `5539408803f8c7620135f4acc0e934dd1801f130538c6d9f0b008207049e8ce8` |
+| 附件 | Asset ID | 字节 | SHA-256 |
+|---|---:|---:|---|
+| `checksums.txt` | 844248465 | 113 | `6694a732d7456116d48c78a5dc2bf9154d335a172d7f4e4b02cbb6291269b4de` |
+| `ielts-helper-offline-4.0.7-resources-1.2.7.zip` | 844248589 | 146282262 | `5539408803f8c7620135f4acc0e934dd1801f130538c6d9f0b008207049e8ce8` |
 
 ## 2026-12-04 · 练习记录、精听与插件同步
 
