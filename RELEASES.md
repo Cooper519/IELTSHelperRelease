@@ -6,12 +6,14 @@
 
 插件 `plugin-v3.1.0` 的固定源码：`Cooper519/IELTSHelper main@46ef7864fdc32e0b7bc17015effc22112a5d5e32`。附件来自[官方构建](https://github.com/Cooper519/IELTSHelper/actions/runs/47983545898)；引擎 4.0.7 与题库 1.2.7 沿用既有版本。
 
-| 附件 | 字节 | SHA-256 |
-|---|---:|---|
-| `build-provenance.json` | 504 | `38727764ba48d6c032e1abf711ce6559ebd46208bf314749666e90de3d41b8d9` |
-| `checksums.txt` | 184 | `8bc4bde234bf93230e45121cc61f4b4079d66017ecf96b0a7c2ec94db82dbe35` |
-| `ielts-helper-plugin-3.1.0.zip` | 89880 | `e8ff9a948f18046630ff4fd1e61dd14162b0a875ef93d13d49f367a0e8952407` |
-| `plugin-manifest.json` | 437 | `963906649f6df4b5b219dc8f1b86caf8bfb5d44933c5fdf73118e6b4234fd623` |
+[正式插件 3.1.0](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.1.0) 于 2026-12-08T04:14:45Z 转正，Release ID 为 `473225731`，annotated tag 指向 `fb32cb743b8151339a85c5c99ebea499d933942e`。以下附件均已在草稿阶段按 ID 认证下载，并在转正后匿名回读。
+
+| 附件 | Asset ID | 字节 | SHA-256 |
+|---|---:|---:|---|
+| `build-provenance.json` | 848680439 | 504 | `38727764ba48d6c032e1abf711ce6559ebd46208bf314749666e90de3d41b8d9` |
+| `checksums.txt` | 848680436 | 184 | `8bc4bde234bf93230e45121cc61f4b4079d66017ecf96b0a7c2ec94db82dbe35` |
+| `ielts-helper-plugin-3.1.0.zip` | 848680440 | 89880 | `e8ff9a948f18046630ff4fd1e61dd14162b0a875ef93d13d49f367a0e8952407` |
+| `plugin-manifest.json` | 848680438 | 437 | `963906649f6df4b5b219dc8f1b86caf8bfb5d44933c5fdf73118e6b4234fd623` |
 
 ## 2026-12-07 · 复盘题面、语境播报与听写日报
 

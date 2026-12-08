@@ -1,0 +1,327 @@
+{
+  "schema": 2,
+  "server": [
+    {
+      "version": "4.0.7",
+      "publishedAt": "2026-12-07",
+      "releaseNotes": [
+        "修复听读复盘完整题面与表格回写、语境挖空自动播报、听音辨词音频诊断与倍速保持，并将听写日报按本地结算日写入并覆盖 vocabulary/Daily。"
+      ],
+      "platforms": {
+        "win-amd64": {
+          "file": "ielts-helper-server-4.0.7-win-amd64.zip",
+          "size": 6540065,
+          "sha256": "6744ab7ef363ef2de901440afe0b0b4d51384e43665e53e2207682087720f422"
+        },
+        "darwin-arm64": {
+          "file": "ielts-helper-server-4.0.7-darwin-arm64.zip",
+          "size": 5960474,
+          "sha256": "30a35e1f8c4b90c7245893133c33b22a5003cb4da24b989e8e06b8993cb21c67"
+        },
+        "darwin-amd64": {
+          "file": "ielts-helper-server-4.0.7-darwin-amd64.zip",
+          "size": 6483354,
+          "sha256": "1b361878ff2e82980b81291e695084182b0ab2f24cf7a1d3fdd8b52675ed44db"
+        }
+      }
+    },
+    {
+      "version": "4.0.6",
+      "publishedAt": "2026-12-04",
+      "releaseNotes": [
+        "加快练习记录及阅读、听力筛选；听力匹配双栏选答。整卷同步漏标时弹框定位 Part 和题号。修复精听原声中断后无法按所选句播放。"
+      ],
+      "platforms": {
+        "win-amd64": {
+          "file": "ielts-helper-server-4.0.6-win-amd64.zip",
+          "size": 6510647,
+          "sha256": "ad657d4a0397cd8d83ee76cd1ff49d0f723f893a7b2960ee3904ec5ba9dec928"
+        },
+        "darwin-arm64": {
+          "file": "ielts-helper-server-4.0.6-darwin-arm64.zip",
+          "size": 5933853,
+          "sha256": "221a38b311625c15f5f5bde7270439fd7ecd381daacead2691f077123a1272b1"
+        },
+        "darwin-amd64": {
+          "file": "ielts-helper-server-4.0.6-darwin-amd64.zip",
+          "size": 6455222,
+          "sha256": "e5e06f5f26b6da1ceccb56eb54f9f62d9242d7f6a54807ced5e56efb2f7598f4"
+        }
+      }
+    },
+    {
+      "version": "4.0.5",
+      "publishedAt": "2026-12-03",
+      "releaseNotes": [
+        "修复复盘回写冲突，恢复听力答案句、盲听显示与隐藏及点句连续播放，统一英文和数字字体。"
+      ],
+      "platforms": {
+        "win-amd64": {
+          "file": "ielts-helper-server-4.0.5-win-amd64.zip",
+          "size": 6502624,
+          "sha256": "950ee9702747dee98ea9ce571ebf19b32b9bbb4bd4e2f7e6a6967e74ae0a7131"
+        },
+        "darwin-arm64": {
+          "file": "ielts-helper-server-4.0.5-darwin-arm64.zip",
+          "size": 5926865,
+          "sha256": "970c98481f3d9c0ffa178384f94ef8da619f8433d792908f08b128d19595af8c"
+        },
+        "darwin-amd64": {
+          "file": "ielts-helper-server-4.0.5-darwin-amd64.zip",
+          "size": 6447404,
+          "sha256": "16dc9411863df2d82edcf1b6e87808a5b5cf912e5081d0cb9f95d5136cb72a7c"
+        }
+      }
+    },
+    {
+      "version": "4.0.4",
+      "publishedAt": "2026-12-02",
+      "releaseNotes": [
+        "支持按目标系统代理与 PAC 播放在线录音；配套离线整合包与 Vault 快照接入"
+      ],
+      "platforms": {
+        "win-amd64": {
+          "file": "ielts-helper-server-4.0.4-win-amd64.zip",
+          "size": 6500443,
+          "sha256": "96e3d35535f4a21d885cbd0c15053be27d992abf17ed0ae9c0fe40b3aeb60d5f"
+        },
+        "darwin-arm64": {
+          "file": "ielts-helper-server-4.0.4-darwin-arm64.zip",
+          "size": 5924811,
+          "sha256": "bf200cf40a1970c1f67ad084023ced637e71444d6a0fdeae3a3530a6b559df4a"
+        },
+        "darwin-amd64": {
+          "file": "ielts-helper-server-4.0.4-darwin-amd64.zip",
+          "size": 6446845,
+          "sha256": "f80b6081c23a6f7719153ee2998c04be3f03076fc41fc019f781da6dd1ae17ff"
+        }
+      }
+    },
+    {
+      "version": "4.0.3",
+      "publishedAt": "2026-12-02",
+      "releaseNotes": [
+        "改进听读机考、地图与匹配题交互；完善历史记录筛选、逐题复盘和双布局笔记回写；修复学习库只读开服与参考评分。"
+      ],
+      "platforms": {
+        "win-amd64": {
+          "file": "ielts-helper-server-4.0.3-win-amd64.zip",
+          "size": 6491257,
+          "sha256": "5ef3ed902306600a595096da9cbd2e9215dcc5535b10bd4984e353eea55a6133"
+        },
+        "darwin-arm64": {
+          "file": "ielts-helper-server-4.0.3-darwin-arm64.zip",
+          "size": 5919741,
+          "sha256": "225e2d9105cc6a6d02519189483f066edf19a3b633b866d85c50257ad49d00f6"
+        },
+        "darwin-amd64": {
+          "file": "ielts-helper-server-4.0.3-darwin-amd64.zip",
+          "size": 6437262,
+          "sha256": "fa508e1ef90287513e5dba8aef88b885f0c70694cd41c7cd6ba672d9ae5443d0"
+        }
+      }
+    },
+    {
+      "version": "4.0.2",
+      "publishedAt": "2026-12-01",
+      "releaseNotes": [
+        "修复练习与复盘交互，完整资源保留公开音频链接并验证原声缓存"
+      ],
+      "platforms": {
+        "win-amd64": {
+          "file": "ielts-helper-server-4.0.2-win-amd64.zip",
+          "size": 6419544,
+          "sha256": "595de4e12ec56edd9959ca5f283ea47d63176339758eab1a053afee9bf819d78"
+        },
+        "darwin-arm64": {
+          "file": "ielts-helper-server-4.0.2-darwin-arm64.zip",
+          "size": 5846434,
+          "sha256": "5731fbeaaac1509e9c4ed817b4f19550bc971edf2c44454d68dbc9a6c0d4cf46"
+        },
+        "darwin-amd64": {
+          "file": "ielts-helper-server-4.0.2-darwin-amd64.zip",
+          "size": 6364361,
+          "sha256": "4ff0a1dfeb035a7f6c5f5855c42050c7b72d24fe9768df94b5a67296b884f6e6"
+        }
+      }
+    },
+    {
+      "version": "4.0.0",
+      "publishedAt": "2026-11-30",
+      "releaseNotes": [
+        "学习工作台接入本机引擎，支持草稿恢复、限时整卷和分科统计；词汇、听写、听力专项与语法练习可保存进度及复盘。"
+      ],
+      "platforms": {
+        "win-amd64": {
+          "file": "ielts-helper-server-4.0.0-win-amd64.zip",
+          "size": 6409696,
+          "sha256": "fc5bfd702b465f9abc819fde8b762ddad4244a709f462f12ae504009491445d2"
+        },
+        "darwin-arm64": {
+          "file": "ielts-helper-server-4.0.0-darwin-arm64.zip",
+          "size": 5835706,
+          "sha256": "1ddfaf3494332a55e7af2c14a2f691c93a34e20bdd5a4f275f0a1bfbbdb83b42"
+        },
+        "darwin-amd64": {
+          "file": "ielts-helper-server-4.0.0-darwin-amd64.zip",
+          "size": 6350677,
+          "sha256": "824bfe303de58069676c37705722c7daad9dcc216c457769342e25cf5618071d"
+        }
+      }
+    }
+  ],
+  "plugin": [
+    {
+      "version": "3.1.0",
+      "publishedAt": "2026-12-08",
+      "releaseNotes": [
+        "控制中心可在所选来源统一检查三组件，按顺序升级已安装项目。附件支持取消与断点续传；插件可受控重载，启用失败自动恢复上一版。"
+      ],
+      "artifact": {
+        "file": "ielts-helper-plugin-3.1.0.zip",
+        "size": 89880,
+        "sha256": "e8ff9a948f18046630ff4fd1e61dd14162b0a875ef93d13d49f367a0e8952407"
+      }
+    },
+    {
+      "version": "3.0.8",
+      "publishedAt": "2026-12-04",
+      "releaseNotes": [
+        "安装、检查更新与同步立即显示进度，提示如何启用待重载版本。学习快照读取短暂断连可重试；不重复上传，保留双方冲突副本。"
+      ],
+      "artifact": {
+        "file": "ielts-helper-plugin-3.0.8.zip",
+        "size": 80603,
+        "sha256": "88980b81db16db6048c2bd272eb76299dd595c663f729f44a98b7cd661395c9d"
+      }
+    },
+    {
+      "version": "3.0.7",
+      "publishedAt": "2026-12-03",
+      "releaseNotes": [
+        "修复 Obsidian 桌面渲染器的远端连接测试，跨设备恢复后仅远端版本戳变化不再阻断新成绩上传。"
+      ],
+      "artifact": {
+        "file": "ielts-helper-plugin-3.0.7.zip",
+        "size": 78807,
+        "sha256": "d028db76c9727c7574cbbcf630f135dc5ec0d0adb2eb50b29de9aab551454a39"
+      }
+    },
+    {
+      "version": "3.0.6",
+      "publishedAt": "2026-12-02",
+      "releaseNotes": [
+        "新增 Vault 快照同步、系统与 PAC 代理路由及单文件离线整合包一键安装"
+      ],
+      "artifact": {
+        "file": "ielts-helper-plugin-3.0.6.zip",
+        "size": 78681,
+        "sha256": "ebdffff800f77169e3ea36acf85577477af7b42ea44aa58c34feee7b4922f2f1"
+      }
+    },
+    {
+      "version": "3.0.5",
+      "publishedAt": "2026-12-02",
+      "releaseNotes": [
+        "修复首次同步、退出上传和引擎启停边界；区分已加载插件与待重载版本；完善完整资源安装和多源更新提示。"
+      ],
+      "artifact": {
+        "file": "ielts-helper-plugin-3.0.5.zip",
+        "size": 65617,
+        "sha256": "ddab8e532a0b2650bacf84a0e9fcfddbe286667f4fa921d365f76aafbebe8009"
+      }
+    },
+    {
+      "version": "3.0.4",
+      "publishedAt": "2026-12-01",
+      "releaseNotes": [
+        "修复连续更新插件与机考时被失效宿主锁阻断的问题；自动恢复已退出的锁持有者，保留多实例互斥并明确提示锁所属组件。"
+      ],
+      "artifact": {
+        "file": "ielts-helper-plugin-3.0.4.zip",
+        "size": 64940,
+        "sha256": "be2d12a80332650d39b119dca240068bab4042c90e200e17f424f7a19a64ff77"
+      }
+    },
+    {
+      "version": "3.0.3",
+      "publishedAt": "2026-12-01",
+      "releaseNotes": [
+        "减少 GitHub 匿名更新的 API 请求；公开附件走直链，保留私仓认证；限流时明确提示恢复时间。"
+      ],
+      "artifact": {
+        "file": "ielts-helper-plugin-3.0.3.zip",
+        "size": 63978,
+        "sha256": "f29a94059a5ed59f979fcdbad2f3b10bc784869beac915f6ef2530cb7816255f"
+      }
+    },
+    {
+      "version": "3.0.2",
+      "publishedAt": "2026-12-01",
+      "releaseNotes": [
+        "完整资源单包安装与声音资源按需读取，保持原有宿主入口"
+      ],
+      "artifact": {
+        "file": "ielts-helper-plugin-3.0.2.zip",
+        "size": 63750,
+        "sha256": "236cba99eb15131d00daf1c4eeb469a912048a4923367e98f1192b68ce94183b"
+      }
+    },
+    {
+      "version": "3.0.0",
+      "publishedAt": "2026-11-30",
+      "releaseNotes": [
+        "首次设置向导支持选择目录和安装来源；改进多设备进度冲突保护，缺少桌面桥时仍可手输路径连接已有安装。"
+      ],
+      "artifact": {
+        "file": "ielts-helper-plugin-3.0.0.zip",
+        "size": 62933,
+        "sha256": "fb350d8e059e71780bfa6db841ca3514ca9935fe4f9d93af20055b1e229c7bc9"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "audioMode": "on-demand",
+      "builtAt": "2026-12-03T09:22:31.040684Z",
+      "db-pack": {
+        "file": "ielts-resources-1.2.7-db-pack.zip",
+        "sha256": "eeccb0dd9a6c20fa848ee65aaba1687f1a293f4d531df0afd76e2333007b3882",
+        "size": 18842021
+      },
+      "full": {
+        "file": "ielts-resources-1.2.7-full.zip",
+        "sha256": "f8709f53257fca07da2f2cd9a2d9b939e7a7d93dd0bea23b8db10ac91fd88484",
+        "size": 127285936
+      },
+      "minServerVersion": "4.0.2",
+      "publishedAt": "2026-12-03T09:33:35+00:00",
+      "releaseNotes": [
+        "新增小作文 123 道和大作文 250 道，完整包附小作文全部 123 张图表。",
+        "保留听力原文中的答案高亮；录音仍按需获取。"
+      ],
+      "version": "1.2.7"
+    },
+    {
+      "audioMode": "on-demand",
+      "builtAt": "2026-12-01T05:15:54.413697Z",
+      "db-pack": {
+        "file": "ielts-resources-1.2.6-db-pack.zip",
+        "sha256": "91370d823084c656e22d9e06324d5f3aa335efaf617a48aefb69c4b0afd871d2",
+        "size": 18538768
+      },
+      "full": {
+        "file": "ielts-resources-1.2.6-full.zip",
+        "sha256": "13622c2c5b1d8a235e8cbfb16420a7bd21b490cba4d01d0191459e6b9d951a40",
+        "size": 73331766
+      },
+      "minServerVersion": "4.0.2",
+      "publishedAt": "2026-12-01T05:29:16+00:00",
+      "releaseNotes": [
+        "完整题库和全部必需图片，试卷原声、教材录音与英美听写词音按公开地址读取。",
+        "本完整 ZIP 不含录音二进制；保留旧题身份、复盘关联和词条口音，支持下载后缓存播放。"
+      ],
+      "version": "1.2.6"
+    }
+  ]
+}
