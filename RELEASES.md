@@ -2,6 +2,17 @@
 
 本页列出正式版本、固定源码提交及已回读附件的 SHA-256。
 
+## 2026-12-08 · 控制中心三组件更新
+
+插件 `plugin-v3.1.0` 的固定源码：`Cooper519/IELTSHelper main@46ef7864fdc32e0b7bc17015effc22112a5d5e32`。附件来自[官方构建](https://github.com/Cooper519/IELTSHelper/actions/runs/47983545898)；引擎 4.0.7 与题库 1.2.7 沿用既有版本。
+
+| 附件 | 字节 | SHA-256 |
+|---|---:|---|
+| `build-provenance.json` | 504 | `38727764ba48d6c032e1abf711ce6559ebd46208bf314749666e90de3d41b8d9` |
+| `checksums.txt` | 184 | `8bc4bde234bf93230e45121cc61f4b4079d66017ecf96b0a7c2ec94db82dbe35` |
+| `ielts-helper-plugin-3.1.0.zip` | 89880 | `e8ff9a948f18046630ff4fd1e61dd14162b0a875ef93d13d49f367a0e8952407` |
+| `plugin-manifest.json` | 437 | `963906649f6df4b5b219dc8f1b86caf8bfb5d44933c5fdf73118e6b4234fd623` |
+
 ## 2026-12-07 · 复盘题面、语境播报与听写日报
 
 固定源码：`Cooper519/IELTSHelper main@2647c415a5a602d42652feb7c612d7c605471b04`。[程序构建](https://github.com/Cooper519/IELTSHelper/actions/runs/47759605418)。本次 annotated tag 指向本仓 `430ce49321205c9da684c1293045a4b97ab9fcf2`；插件沿用[正式插件 3.0.8](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.0.8)，题库沿用[正式资源 1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/resources-v1.2.7)。
