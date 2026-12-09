@@ -4,9 +4,33 @@
 
 ## 2026-12-09 · 阅读匹配题旁选项与批注修复
 
-固定源码：`Cooper519/IELTSHelper main@75ebf1d3e4bf3b41e1d1722680db3e74e1503647`。[程序构建](https://github.com/Cooper519/IELTSHelper/actions/runs/48246530230)。程序 `v4.0.8` annotated tag 指向本仓 `d1808f012a5d9ca55873cfe6e201ca6b8c1f7843`，同步组装单文件离线整合包 `offline-4.0.8-resources-1.2.7`；插件沿用[正式插件 3.1.0](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.1.0)，题库沿用[正式资源 1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/resources-v1.2.7)。
+固定源码：`Cooper519/IELTSHelper main@75ebf1d3e4bf3b41e1d1722680db3e74e1503647`。[程序构建](https://github.com/Cooper519/IELTSHelper/actions/runs/48246530230)。`v4.0.8` annotated tag 指向本仓 `d1808f012a5d9ca55873cfe6e201ca6b8c1f7843`，`offline-4.0.8-resources-1.2.7` annotated tag 指向本仓 `8c3955b19afe37ec1c929c742d1161b623473666`；插件沿用[正式插件 3.1.0](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.1.0)，题库沿用[正式资源 1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/resources-v1.2.7)。
 
-草稿附件认证回读完成后补记 Release ID、正式发布时间与 Asset ID。
+转正前按 Asset ID 认证下载全部 9 个附件，逐件核对字节数与 SHA-256，并在转正后完成匿名回读。程序 4.0.8 为 Latest。
+
+| 交付 | Release ID | 正式发布时间（UTC） |
+|---|---:|---|
+| [IELTS Helper · 程序 4.0.8](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/v4.0.8) | 474792074 | 2026-12-09T07:02:12Z |
+| [IELTS Helper · 离线整合包（程序 4.0.8／资源 1.2.7）](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/offline-4.0.8-resources-1.2.7) | 474793146 | 2026-12-09T07:02:11Z |
+
+### [v4.0.8](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/v4.0.8)
+
+| 附件 | Asset ID | 字节 | SHA-256 |
+|---|---:|---:|---|
+| `build-provenance.json` | 854160471 | 874 | `d91fe7dac4793db0366ae53699a838bc8016bb70ca59dbb291c618b153323fa9` |
+| `checksums.txt` | 854160567 | 412 | `d74fa675f3b1f8cda28457112f4252f11821b95c088ab4cb6b1944728dacf545` |
+| `ielts-helper-server-4.0.8-darwin-amd64.zip` | 854160650 | 6488315 | `995adf2f61bb6b55a51de0c64547bf0a82d948a50a7aaf41065ad1aa01de7a09` |
+| `ielts-helper-server-4.0.8-darwin-arm64.zip` | 854161872 | 5965654 | `d704dbda403a3ce459a8c16a54ce7cae194462791d558d50e205739427ae83bc` |
+| `ielts-helper-server-4.0.8-win-amd64.zip` | 854163329 | 6543738 | `5746cb7472a4a11ec3a165d0d00b435d9f7761fad54cb45440aafd712bb44e2b` |
+| `manifest.json` | 854164054 | 13186 | `4b4e9ba05842efc14f93e1944183acc2b3a7d6ce4635546632f04e23aa051dc4` |
+| `server-manifest.json` | 854164179 | 904 | `5032fae539fb8d9db9be6cf26c9ae12bdd608a4ab5be9d3be3d5aae1a8aeff00` |
+
+### [offline-4.0.8-resources-1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/offline-4.0.8-resources-1.2.7)
+
+| 附件 | Asset ID | 字节 | SHA-256 |
+|---|---:|---:|---|
+| `checksums.txt` | 854164502 | 113 | `d0a945414ef308826d9a1cbb4079a1955684e64ca138db6d350ceaa47ab665a2` |
+| `ielts-helper-offline-4.0.8-resources-1.2.7.zip` | 854164597 | 146297563 | `384d45b38cd965d6548c050388cfe70b6ca272b0fe12407e45c937fc35bebe1a` |
 
 ## 2026-12-08 · 控制中心三组件更新
 

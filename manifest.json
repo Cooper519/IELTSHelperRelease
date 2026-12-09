@@ -2,6 +2,30 @@
   "schema": 2,
   "server": [
     {
+      "version": "4.0.8",
+      "publishedAt": "2026-12-09",
+      "releaseNotes": [
+        "阅读匹配题统一在作答栏内提供题旁共享选项，覆盖原生匹配、单选型与文本型词表，保留原有矩阵、手填与原题批注坐标，并修复换题误改答案与复盘孤立标题。"
+      ],
+      "platforms": {
+        "win-amd64": {
+          "file": "ielts-helper-server-4.0.8-win-amd64.zip",
+          "size": 6543738,
+          "sha256": "5746cb7472a4a11ec3a165d0d00b435d9f7761fad54cb45440aafd712bb44e2b"
+        },
+        "darwin-arm64": {
+          "file": "ielts-helper-server-4.0.8-darwin-arm64.zip",
+          "size": 5965654,
+          "sha256": "d704dbda403a3ce459a8c16a54ce7cae194462791d558d50e205739427ae83bc"
+        },
+        "darwin-amd64": {
+          "file": "ielts-helper-server-4.0.8-darwin-amd64.zip",
+          "size": 6488315,
+          "sha256": "995adf2f61bb6b55a51de0c64547bf0a82d948a50a7aaf41065ad1aa01de7a09"
+        }
+      }
+    },
+    {
       "version": "4.0.7",
       "publishedAt": "2026-12-07",
       "releaseNotes": [
