@@ -2,6 +2,12 @@
 
 本页列出正式版本、固定源码提交及已回读附件的 SHA-256。
 
+## 2026-12-09 · 阅读匹配题旁选项与批注修复
+
+固定源码：`Cooper519/IELTSHelper main@75ebf1d3e4bf3b41e1d1722680db3e74e1503647`。[程序构建](https://github.com/Cooper519/IELTSHelper/actions/runs/48246530230)。插件沿用[正式插件 3.1.0](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.1.0)，题库沿用[正式资源 1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/resources-v1.2.7)。
+
+草稿附件认证回读完成后补记 Release ID、正式发布时间与 Asset ID。
+
 ## 2026-12-08 · 控制中心三组件更新
 
 插件 `plugin-v3.1.0` 的固定源码：`Cooper519/IELTSHelper main@46ef7864fdc32e0b7bc17015effc22112a5d5e32`。附件来自[官方构建](https://github.com/Cooper519/IELTSHelper/actions/runs/47983545898)；引擎 4.0.7 与题库 1.2.7 沿用既有版本。
