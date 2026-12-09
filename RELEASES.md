@@ -4,7 +4,7 @@
 
 ## 2026-12-09 · 阅读匹配题旁选项与批注修复
 
-固定源码：`Cooper519/IELTSHelper main@75ebf1d3e4bf3b41e1d1722680db3e74e1503647`。[程序构建](https://github.com/Cooper519/IELTSHelper/actions/runs/48246530230)。插件沿用[正式插件 3.1.0](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.1.0)，题库沿用[正式资源 1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/resources-v1.2.7)。
+固定源码：`Cooper519/IELTSHelper main@75ebf1d3e4bf3b41e1d1722680db3e74e1503647`。[程序构建](https://github.com/Cooper519/IELTSHelper/actions/runs/48246530230)。程序 `v4.0.8` annotated tag 指向本仓 `d1808f012a5d9ca55873cfe6e201ca6b8c1f7843`，同步组装单文件离线整合包 `offline-4.0.8-resources-1.2.7`；插件沿用[正式插件 3.1.0](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.1.0)，题库沿用[正式资源 1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/resources-v1.2.7)。
 
 草稿附件认证回读完成后补记 Release ID、正式发布时间与 Asset ID。
 
