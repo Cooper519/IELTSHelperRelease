@@ -2,6 +2,38 @@
 
 本页列出正式版本、固定源码提交及已回读附件的 SHA-256。
 
+## 2026-12-10 · 听读匹配选项复用与听力分池
+
+程序与题库固定于 [`Cooper519/IELTSHelper main@d35d3c178be0196a6832e61f7204fe47346b1d38`](https://github.com/Cooper519/IELTSHelper/commit/d35d3c178be0196a6832e61f7204fe47346b1d38)；[程序在线构建](https://github.com/Cooper519/IELTSHelper/actions/runs/48454605721)。题库在同一提交的隔离工坊重编。插件沿用官方 3.1.0。
+
+### [v4.0.9](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/v4.0.9)
+
+| 附件 | 字节 | SHA-256 |
+|---|---:|---|
+| `build-provenance.json` | 874 | `6cc14a24760b7129c03af768cbe9ffbf1e11cc49a17bf343a3a9869ff135d310` |
+| `checksums.txt` | 412 | `8f9d2658018946000372b1cf5b09487e799081a39ca47e0fc47c4daaa181f536` |
+| `ielts-helper-server-4.0.9-darwin-amd64.zip` | 6489728 | `8253ca9b2074a4a8d77b6a4a837d21edeafee0e15cedbad7ab32cc91f3838e9d` |
+| `ielts-helper-server-4.0.9-darwin-arm64.zip` | 5966414 | `b4aa251c15983c49938de60f8a22ab3fe0727829c6326a87f71f735ffd039002` |
+| `ielts-helper-server-4.0.9-win-amd64.zip` | 6544263 | `376683f90b140d06601a75c2101e1eeaafdcd3ce0282871271b5ac9027552411` |
+| `manifest.json` | 15091 | `a1e294a86620024692d2c19bb6e73f576621d303b411b6a65585c24719f918af` |
+| `server-manifest.json` | 859 | `44418bbf60cc66515c78a9c258db67e144639d65a729e23ea853e2b612a4754a` |
+
+### [resources-v1.2.8](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/resources-v1.2.8)
+
+| 附件 | 字节 | SHA-256 |
+|---|---:|---|
+| `checksums.txt` | 199 | `65b43628e22de73ae6191ea8393eedf664e2bd6d86884e9fd6e2aefba35324c0` |
+| `ielts-resources-1.2.8-db-pack.zip` | 18842212 | `c03ced22c7706cf9ae0e0eb6eb2b81b0c493067c2975e2d55be1286fae34ea34` |
+| `ielts-resources-1.2.8-full.zip` | 127286104 | `1840409a5634d81d9a08ea56e4a84d999d52d23521d3cc03b3eb22aeb3b0ae32` |
+| `resources-manifest.json` | 769 | `6c8cc4fb4c5f961c1438625c27bfdee07ab1ddaf0187513b9a571c6b8381518a` |
+
+### [offline-4.0.9-resources-1.2.8](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/offline-4.0.9-resources-1.2.8)
+
+| 附件 | 字节 | SHA-256 |
+|---|---:|---|
+| `checksums.txt` | 113 | `4bdd7fac759c8e4aa33fa77c0b028b616e6b5eb37f93af61685bef195ec8d172` |
+| `ielts-helper-offline-4.0.9-resources-1.2.8.zip` | 146302334 | `12c7f06a2762aca0df5a16bf9492dd9c36bd3026974df04066c607579c3805cf` |
+
 ## 2026-12-09 · 阅读匹配题旁选项与批注修复
 
 固定源码：`Cooper519/IELTSHelper main@75ebf1d3e4bf3b41e1d1722680db3e74e1503647`。[程序构建](https://github.com/Cooper519/IELTSHelper/actions/runs/48246530230)。`v4.0.8` annotated tag 指向本仓 `d1808f012a5d9ca55873cfe6e201ca6b8c1f7843`，`offline-4.0.8-resources-1.2.7` annotated tag 指向本仓 `8c3955b19afe37ec1c929c742d1161b623473666`；插件沿用[正式插件 3.1.0](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/plugin-v3.1.0)，题库沿用[正式资源 1.2.7](https://github.com/Cooper519/IELTSHelperRelease/releases/tag/resources-v1.2.7)。
