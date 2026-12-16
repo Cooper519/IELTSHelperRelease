@@ -1,11 +1,14 @@
-/** Module：官网数据边界回归。Flow：真实清单与内存发行记录 → 展示层 → 检查固定链接、降级及错误条件。 */
+/** Module：官网数据和查询边界回归。Flow：真实清单与模拟响应 → 构建读取及展示层 → 核对权限、固定链接和降级。 */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { loadReleases } from '../src/data/releases.ts';
 import {
   brat,
   bundle,
   catalog,
+  mirror,
+  official,
   verifiedBundle,
   type Manifest,
   type Release,
@@ -55,18 +58,55 @@ test('固定版本链接和清单边界', () => {
   assert.throws(() => catalog(manifest, []));
 });
 
-// 分片模式下不拼不存在的整体 ZIP；辅助项随真实资产变化。
-test('分片和辅助附件', () => {
-  const m = structuredClone(manifest);
-  const full = m.resources[0].full;
-  full.parts = ['part1', 'part2'].map((file) => ({ ...full, file }));
-  const records = Object.values(catalog(m))
+/** Function：生成与清单对应的内存附件目录。In：聚合清单。Out：模拟的正式记录，不访问网络。 */
+function inventory(m: Manifest) {
+  return Object.values(catalog(m))
     .flat()
     .map((row) => {
       const r = fixture(row.tag, ['checksums.txt']);
       for (const f of row.files) r.assets.push({ state: 'uploaded', name: f.file, size: f.size });
       return r;
     });
+}
+
+// 模拟运行器匿名额度耗尽和一次连接断开；不能用本机环境凭据掩盖镜像读取失败。
+test('构建以只读身份核对镜像，断连重试一次，限流时保留官方入口', async (t) => {
+  const saved = process.env;
+  t.after(() => { process.env = saved; });
+  process.env = { GITHUB_ACTIONS: 'true', GITHUB_TOKEN: crypto.randomUUID() };
+  const version = entries.plugin[0].version;
+  const root = Buffer.from(JSON.stringify({ id: 'ielts-helper', version })).toString('base64');
+  const reads: boolean[] = [];
+  t.mock.method(globalThis, 'fetch', async (url: string, options: RequestInit) => {
+    const { origin, pathname } = new URL(url);
+    assert.equal(origin, 'https://api.github.com');
+    assert.equal(options.method ?? 'GET', 'GET');
+    if (pathname === `/repos/${official}/releases`) return Response.json(inventory(manifest));
+    assert.ok(pathname.startsWith(`/repos/${mirror}/`));
+    const authenticated = new Headers(options.headers).has('authorization');
+    reads.push(authenticated);
+    if (!authenticated) return new Response(null, { status: 403 });
+    if (reads.length === 1) throw new TypeError('模拟连接中断');
+    return Response.json(
+      pathname.endsWith('/latest')
+        ? fixture(version, ['manifest.json', 'styles.css', 'main.js'])
+        : { content: root },
+    );
+  });
+  assert.equal((await loadReleases()).status.state, 'synced');
+  delete process.env.GITHUB_ACTIONS;
+  const fallback = await loadReleases();
+  assert.equal(fallback.status.state, 'unavailable');
+  assert.equal(fallback.entries.plugin[0].version, version);
+  assert.deepEqual(reads, [true, true, true, false, false]);
+});
+
+// 分片模式下不拼不存在的整体 ZIP；辅助项随真实资产变化。
+test('分片和辅助附件', () => {
+  const m = structuredClone(manifest);
+  const full = m.resources[0].full;
+  full.parts = ['part1', 'part2'].map((file) => ({ ...full, file }));
+  const records = inventory(m);
   const row = catalog(m, records).resources.find((x) => x.version === m.resources[0].version)!;
   assert.deepEqual(
     row.files.slice(0, 2).map((f) => f.file),

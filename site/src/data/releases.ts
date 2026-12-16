@@ -8,7 +8,7 @@ import { brat, bundle, catalog, mirror, official, verifiedBundle, type Release }
 
 const log = (message: string) => console.info(new Date().toISOString(), message);
 
-/** Function：只查预设仓库的公开 REST 数据。本机限流可显式选择已登录的 gh。
+/** Function：只向 GitHub API 查询两个固定仓库的公开记录。构建任务复用只读身份，本机不向镜像请求附加环境凭据。
  * In：固定仓库及相对 API 路径。Out：解析后的响应。Errors / Side Effects：网络或 CLI 失败时抛错。 */
 async function api<T>(repo: typeof official | typeof mirror, path: string): Promise<T> {
   const endpoint = `repos/${repo}/${path}`;
@@ -20,13 +20,26 @@ async function api<T>(repo: typeof official | typeof mirror, path: string): Prom
     return JSON.parse(response.stdout);
   }
   const headers: Record<string, string> = {};
-  if (repo === official && process.env.GITHUB_TOKEN)
+  // 托管运行器共享匿名请求额度。两个查询均使用同一只读构建身份，无需镜像凭据。
+  if (process.env.GITHUB_TOKEN && (repo === official || process.env.GITHUB_ACTIONS === 'true'))
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  const response = await fetch(`https://api.github.com/${endpoint}`, {
-    headers,
-    signal: AbortSignal.timeout(20000),
+  const request = () =>
+    fetch(`https://api.github.com/${endpoint}`, {
+      headers,
+      redirect: 'error',
+      signal: AbortSignal.timeout(20000),
+    });
+  // 仅连接中断或超时时重试一次，HTTP 拒绝和内容异常不重试。
+  const response = await request().catch((error: unknown) => {
+    if (!(error instanceof Error) || !['TypeError', 'TimeoutError'].includes(error.name)) throw error;
+    log(`读取 ${endpoint} 时连接中断，重试一次`);
+    return request();
   });
-  if (!response.ok) throw new Error(`读取 ${repo} 失败：HTTP ${response.status}`);
+  if (!response.ok) {
+    const remaining = response.headers.get('x-ratelimit-remaining');
+    log(`读取 ${endpoint} 失败：HTTP ${response.status}，剩余额度 ${remaining ?? '未知'}`);
+    throw new Error(`读取 ${repo} 失败：HTTP ${response.status}`);
+  }
   return response.json() as Promise<T>;
 }
 
@@ -50,8 +63,10 @@ async function readMirror(current: string) {
       api<{ content: string }>(mirror, 'contents/manifest.json?ref=main'),
     ]);
     return brat(current, latest, JSON.parse(Buffer.from(root.content, 'base64').toString('utf8')));
-  } catch {
-    log('无法核对 BRAT，页面保留官方安装入口');
+  } catch (error) {
+    // 不打印响应正文、请求头或本机 CLI 输出。
+    const kind = error instanceof Error ? error.name : '未知错误';
+    log(`无法核对 BRAT（${kind}），页面保留官方安装入口`);
     return brat(current);
   }
 }

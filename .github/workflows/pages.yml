@@ -13,15 +13,29 @@ on:
 permissions: {}
 
 concurrency:
-  group: release-portal
+  group: ${{ github.event_name == 'release' && 'release-portal-notify' || 'release-portal' }}
   cancel-in-progress: false
 
 jobs:
+  # 发布事件关联标签，不能直接进入只允许 main 的 Pages 环境。仅通知同仓主分支，不检出或执行标签中的代码。
+  refresh:
+    if: >-
+      github.repository == 'Cooper519/IELTSHelperRelease' &&
+      github.event_name == 'release' && !github.event.release.prerelease
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: 通知主分支重新核对正式版
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST repos/Cooper519/IELTSHelperRelease/actions/workflows/pages.yml/dispatches -f ref=main
+
   build:
     if: >-
       github.repository == 'Cooper519/IELTSHelperRelease' &&
-      ((github.event_name == 'release' && !github.event.release.prerelease) ||
-       (github.event_name != 'release' && github.ref == 'refs/heads/main'))
+      github.event_name != 'release' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
@@ -30,7 +44,7 @@ jobs:
       run:
         working-directory: site
     steps:
-      # 发布事件可能指向早于聚合清单的标签，站点只构建主分支。
+      # 站点和聚合清单始终来自同一次主分支检出。
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: main
