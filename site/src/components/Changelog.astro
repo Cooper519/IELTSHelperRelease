@@ -36,6 +36,7 @@ const rows = kinds
       }
     </div>
   </div>
+  <div id="updates">
   {
     rows.map((row) => (
       <article data-kind={row.kind}>
@@ -44,7 +45,7 @@ const rows = kinds
           <h2>
             <>
               <span>{parts[row.kind]}</span>
-              <a href={row.url}>{row.version} ↗</a>
+              <a href={row.url}>{row.version}</a>
             </>
           </h2>
           <p>
@@ -63,6 +64,7 @@ const rows = kinds
       </article>
     ))
   }
+  </div>
 </div>
 <script>
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
@@ -83,6 +85,11 @@ const rows = kinds
         else url.searchParams.set('component', value);
         history.replaceState(null, '', url);
         filterFeed();
+        if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+          const feed = document.querySelector('#updates')!;
+          feed.getAnimations().forEach(animation => animation.cancel());
+          feed.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+        }
       }),
   );
   filterFeed();
@@ -99,7 +106,7 @@ const rows = kinds
   }
   .filters button {
     padding: 7px 17px;
-    border-radius: 50px;
+    border-radius: 6px;
     font-weight: 600;
     font-size: 15px;
     color: var(--muted);
@@ -148,21 +155,11 @@ const rows = kinds
     margin-bottom: 10px;
   }
   article span {
-    background: var(--soft);
-    color: var(--blue);
-    font-size: 14px;
-    border-radius: 7px;
-    padding: 6px 11px;
+    font-size: 16px;
+    font-weight: 600;
     letter-spacing: 0;
   }
-  article[data-kind='plugin'] span {
-    background: color-mix(in srgb, var(--green) 10%, var(--paper));
-    color: var(--green);
-  }
-  article[data-kind='resources'] span {
-    background: var(--lavender);
-    color: var(--ink);
-  }
+  article h2 a { color: var(--blue); }
   small {
     display: block;
     margin-top: 7px;

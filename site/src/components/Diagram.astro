@@ -1,22 +1,13 @@
 ---
-/** Module：复盘、目录和同步的示意图。Flow：场景与语言 → 自适应色彩的 SVG 和文字替代。 */
+/** Module：目录和同步示意图。Flow：场景与语言 → 自适应色彩的 SVG 和文字替代。 */
 import { text, type Lang } from '../i18n';
 interface Props {
   lang: Lang;
-  kind: 'review' | 'folders' | 'conflict';
+  kind: 'folders' | 'conflict';
 }
 const { lang, kind } = Astro.props;
 const t = text(lang);
 const rows = {
-  review: [
-    [t('机考练习', 'Practice'), 'The hidden life of trees'],
-    [t('复盘笔记 · 自动更新', 'Review · Auto-generated'), 'B  ·  They share resources below ground.'],
-    [
-      t('我的思考 · 保留手写内容', 'Personal notes · Kept on update'),
-      t('换个说法：share → pass on', 'Paraphrase: share → pass on'),
-    ],
-    [t('加入词汇中心', 'Save to vocabulary'), 'nutrient   /ˈnjuː.tri.ənt/'],
-  ],
   folders: [
     ['Obsidian Vault', t('插件、复盘笔记与可选快照', 'Plugin, review notes, optional snapshots')],
     [
@@ -25,7 +16,7 @@ const rows = {
     ],
     [
       t('本机配置目录', 'Device settings'),
-      t('本机路径与凭据 · 不同步', 'Local paths and credentials · Never synced'),
+      t('本机路径与凭据不参与同步', 'Local paths and credentials stay here'),
     ],
   ],
   conflict: [
@@ -63,17 +54,16 @@ const folder = kind === 'folders';
     {
       rows.map(([title, subtitle], i) => (
         <g transform={`translate(0 ${i * 93 + 20})`}>
-          <rect x="14" y="3" width="442" height="77" rx="12" fill="#142e6810" />
-          <rect x="14" width="442" height="77" rx="12" fill="var(--paper)" stroke="var(--line)" />
+          {folder && i > 0 && <path d="M22 -7h430" stroke="var(--line)" />}
           <g transform="translate(50 38)">
             {folder ? (
-              <g fill={['#8b75e5', '#3584ee', '#16a28b'][i]}>
-                <path d="M-18-13h14l5 5h17v21h-36Z" opacity=".55" />
-                <rect x="-18" y="-6" width="36" height="20" rx="3" />
+              <g fill="var(--soft)" stroke="var(--blue)" stroke-width="1.8" stroke-linejoin="round">
+                <path d="M-16-12h12l5 5h15v20h-32Z" />
+                <path d="M-16-3h32" />
               </g>
             ) : (
               <>
-                <circle r="17" fill={i === rows.length - 1 ? 'var(--green)' : 'var(--accent)'} />
+                <circle r="17" fill="var(--accent)" />
                 {i === rows.length - 1 ? (
                   <path d="m-7 0 5 5 9-10" stroke="white" stroke-width="2.5" fill="none" />
                 ) : (
@@ -97,14 +87,8 @@ const folder = kind === 'folders';
 </div>
 <style>
   .diagram {
-    padding: clamp(6px, 2vw, 26px);
-    border-radius: 22px;
-    background: linear-gradient(135deg, var(--tint), var(--wash));
-  }
-  .review {
-    background: linear-gradient(150deg, var(--lavender), var(--wash));
-  }
-  .conflict {
-    background: var(--wash);
+    border-radius: 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
   }
 </style>

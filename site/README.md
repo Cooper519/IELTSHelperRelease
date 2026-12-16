@@ -6,12 +6,19 @@
 pnpm install --frozen-lockfile
 pnpm test
 pnpm check
+bash scripts/audio.sh
 pnpm build
 pnpm verify
 pnpm preview
 ```
 
 打开预览地址下的 `/IELTSHelperRelease/`。默认中文，英文位于 `en/`。更换部署地址时，同时设置 `SITE_URL`（站点源）和 `SITE_BASE`（含开头斜杠的路径）。只上传 `dist/` 的 Pages 制品，不把依赖、制品或任何安装包放入 Git。
+
+## 练习与示例界面
+
+- 首页 `#demo` 使用原创英文材料。答案、原文标记与复盘草稿只存在当前页面；只在点击复制时写入剪贴板，不连接学习服务或笔记仓。
+- 制作精听素材需 Bash、curl 和带 venv 的 Python 3。`bash scripts/audio.sh` 在 `.cache/` 内准备独立的 Piper 环境和固定修订的 `en_US-ljspeech-medium` 英语声音（LJ Speech 训练数据为公有领域）。它在本机朗读 `src/data/listening.json`，按实际采样位置生成 `public/harbour.wav` 和 `public/harbour.vtt`，不调用在线语音服务。首次本地预览及修改文稿后运行一次即可；Pages 在构建前自动运行。音频和字幕只通过 Pages 制品提供，不进 Git。
+- 使用指南与下载中心的 SVG 是插件初始化向导、更新页局部的矢量快照。使用隔离的空白设备配置和模拟宿主渲染，保留界面位置、字段和中文按钮，颜色适配明暗主题。更新时只导出可见控件，不保留输入值、宿主脚本或实际设备信息。
 
 ## 数据和维护
 

@@ -1,5 +1,5 @@
 ---
-/** Module：从机考预览到复盘与安装的首页。Flow：正式版本和双语文案 → 产品演示与下载入口。 */
+/** Module：从练习到安装的首页。Flow：公开版本与原创样题 → 本页体验、笔记示例和下载入口。 */
 import { labels, type Lang } from '../i18n';
 import type { Portal } from '../data/releases';
 import Icon from './Icon.astro';
@@ -13,55 +13,16 @@ const { lang, data } = Astro.props;
 const { t, url, parts } = labels(lang);
 const { entries } = data;
 const features = [
-  [
-    'book',
-    t('听说读写，按需练习', 'Practice all four skills'),
-    t(
-      '限时完成一整套练习，或挑一个薄弱环节单独练。阅读时标出证据，听力时逐句回放。',
-      'Take a timed test or focus on one skill. Highlight evidence in a passage and replay a recording sentence by sentence.',
-    ),
-  ],
-  [
-    'audio',
-    t('从听清一个词开始', 'Train your ear'),
-    t(
-      '在英美发音之间切换，用听写、语境填空和语法练习，补上反复出错的细节。',
-      'Switch between British and American pronunciation. Use dictation, gap fills and grammar exercises to work on persistent mistakes.',
-    ),
-  ],
-  [
-    'note',
-    t('把错题留在笔记里', 'Turn mistakes into notes'),
-    t(
-      '对照原文和答案，把复盘写回 Obsidian。生词加入词汇中心，按间隔复习。',
-      'Compare answers with the passage, save the review to Obsidian and revisit new words with spaced repetition.',
-    ),
-  ],
-  [
-    'laptop',
-    t('学习记录保存在本机', 'Keep progress local'),
-    t(
-      '题库和个人进度分开保存。更新题库时，历史作答仍留在自己的学习库里。',
-      'Practice history lives separately from the question bank, so resource updates leave your answers in place.',
-    ),
-  ],
-  [
-    'sync',
-    t('换台电脑，接着练', 'Pick up on another computer'),
-    t(
-      '让快照随私人笔记同步，或使用自己的存储。两端都有新进度时，先保留双方副本。',
-      'Sync snapshots with a private vault or use your own storage. If both devices change, keep both copies before choosing.',
-    ),
-  ],
-  [
-    'layers',
-    t('只更新需要的部分', 'Update only what changed'),
-    t(
-      '插件、引擎和题库独立更新。下载中断后可以续传，不用为了一个小修复重下整套题库。',
-      'Update the plugin, engine or resources separately. Resume interrupted downloads without fetching the whole collection again.',
-    ),
-  ],
-] as const;
+  [t('听说读写', 'Four skills'),
+    t('限时完成整套练习，也可以只练一篇阅读、一道口语题或一篇写作。',
+      'Take a timed test or work on a single passage, speaking prompt or writing task.')],
+  [t('听写与精听', 'Dictation and listening'),
+    t('对照原文逐句回放，听不清的词可以切换英美发音再听写。',
+      'Replay a sentence alongside its transcript. Practise tricky words with British or American pronunciation.')],
+  [t('词汇与语法', 'Vocabulary and grammar'),
+    t('把生词加入词汇中心，按间隔复习，再用语境填空和语法练习检查掌握情况。',
+      'Save new words for spaced review, then try gap fills and grammar exercises in context.')],
+];
 const faqs = [
   [
     t('可以在手机或平板上使用吗？', 'Can I use a phone or tablet?'),
@@ -113,117 +74,65 @@ const faqs = [
 ];
 ---
 
-<section class="hero">
-  <div class="wrap relative">
-    <a class="news" href={url('changelog')}
-      ><span class="signal"></span>
-      {
-        (['plugin', 'server', 'resources'] as const).map((k) => (
-          <span>
-            {parts[k]} {entries[k][0].version}
-          </span>
-        ))
-      }
-      <Icon name="chevron" size={15} />
-    </a>
-    <h1>
-      {t('在 Obsidian 里', 'Practice IELTS ')}<span
-        >{t('练雅思', 'in Obsidian')}<svg
-          aria-hidden="true"
-          viewBox="0 0 240 15"
-          preserveAspectRatio="none"
-          ><path d="M2 12C59-1 176-5 238 10 164 5 85 5 2 15Z" fill="currentColor"></path></svg
-        ></span>
-    </h1>
-    <p class="hero-copy">
-      {
-        t(
-          '在本机练习听说读写，把错题、批注和复盘写回自己的笔记。',
-          'Practice all four skills locally. Keep your answers, highlights and reflections in your own notes.',
-        )
-      }
-    </p>
+<section class="wrap hero">
+  <div class="intro-copy">
+    <h1>{t('在 Obsidian 里练雅思', 'Practice IELTS in Obsidian')}</h1>
+    <p class="hero-copy">{t(
+      '做完题，对照原文记下错因，再把复盘写进自己的笔记。',
+      'Check your answers against the passage, note what went wrong, and keep your review in Obsidian.',
+    )}</p>
     <div class="actions">
-      <a class="button primary" href={url('downloads')}
-        ><Icon name="download" />{t('下载安装', 'Download')}</a
-      >
-      <a class="button" href={url('guide')}><Icon name="book" />{t('使用指南', 'Setup guide')}</a>
+      <a class="button primary" href={url('downloads')}><Icon name="download" size={18} />{t('下载安装', 'Download')}</a>
+      <a class="button" href="#demo">{t('试做一道题', 'Try a question')}</a>
     </div>
-    <div class="platform">
-      {t('适用于 Obsidian 桌面版', 'For Obsidian desktop')}<span>·</span>Windows x64<span>·</span>macOS
-    </div>
-    <Workbench lang={lang} />
+    <p class="platform">{t('适用于 Windows 和 macOS 的 Obsidian 桌面版', 'For Obsidian desktop on Windows and macOS')}</p>
+  </div>
+  <Workbench lang={lang} />
+  <div class="bench-footer">
+    <p>{t('网页试做仅保留在当前页面，刷新后清空。', 'Your answers stay on this page and clear on refresh.')}</p>
+    <a href={url('changelog')} aria-label={t('查看组件更新日志', 'See release notes')}>
+      {(['plugin', 'server', 'resources'] as const).map(k => <span>{parts[k]} {entries[k][0].version}</span>)}
+    </a>
   </div>
 </section>
-<section class="wrap section" id="features">
-  <div class="section-title">
-    <h2>{t('从一次练习，到下一次复习', 'From practice to review')}</h2>
-    <p>
-      {
-        t(
-          '做题时留下线索，复盘时找出原因，再把生词带进下一轮练习。',
-          'Mark the clues, work out why an answer was wrong and bring new words into your next session.',
-        )
-      }
-    </p>
+<section class="wrap section split" id="features">
+  <div>
+    <h2>{t('复盘笔记保存在 Obsidian', 'Review notes in Obsidian')}</h2>
+    <p>{t(
+      '交卷后，插件把题目、答案和批注整理成 Markdown。你可以在个人复盘区写下当时的思路，下次更新答案时，这部分会原样保留。',
+      'The plugin saves questions, answers and highlights as Markdown. Add your reasoning in the personal section. It stays intact when the plugin updates the answer.',
+    )}</p>
+    <a class="link" href={url('guide') + '#notes'}>{t('查看笔记保存位置', 'Where notes are saved')}</a>
   </div>
-  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-14 gap-y-11">
-    {
-      features.map(([icon, title, copy]) => (
-        <div class="feature">
-          <>
-            <div class="icon-box">
-              <Icon name={icon} size={24} />
-            </div>
-            <h3>{title}</h3>
-            <p>{copy}</p>
-          </>
-        </div>
-      ))
-    }
-  </div>
+  <figure class="sample-note">
+    <figcaption><Icon name="note" size={17} />{t('阅读复盘示例', 'Sample reading note')}.md</figcaption>
+    <h3 lang="en">Harbour lights and seabirds</h3>
+    <p lang="en">The volunteers found <mark>half as many</mark> lost birds in town as they had the previous autumn.</p>
+    <strong>{t('个人复盘', 'My review')}</strong>
+    <p>{t('我把 half as many 理解成了“一半的鸟”。这里比较的是两个秋天，迷路的鸟只有去年同期的一半。',
+      'I read “half as many” as “half of the birds”. It compares two autumns: the number of lost birds fell by half.')}</p>
+  </figure>
+</section>
+<section class="wrap practice-list">
+  <h2>{t('还可以练什么？', 'Other ways to practise')}</h2>
+  <dl>{features.map(([title, body]) => <div><dt>{title}</dt><dd>{body}</dd></div>)}</dl>
 </section>
 <div class="soft-bg">
-  <div class="wrap section grid gap-20">
-    <section class="split">
-      <Diagram lang={lang} kind="review" /><div>
-        <p class="eyebrow">{t('Obsidian 联动', 'Obsidian integration')}</p>
-        <h2>{t('答案会更新，你的思考会留下', 'Your own reflections stay yours')}</h2>
-        <p>
-          {
-            t(
-              '交卷后，把题面、答案和批注整理成 Markdown。下次回写时，只更新自动生成的部分。你写下的错因，仍然留在原来的位置。',
-              'Save the questions, answers and highlights as Markdown. On the next review, only the generated section changes. Your reasoning stays right where you wrote it.',
-            )
-          }
-        </p>
-        <a class="link" href={url('guide') + '#notes'}
-          >{t('了解复盘回写', 'How review notes work')} <Icon name="arrow" size={17} /></a
-        >
-      </div>
-    </section>
-    <section class="split reverse">
-      <div>
-        <p class="eyebrow">{t('本地优先', 'Local first')}</p>
-        <h2>{t('笔记留在 Vault，题库放在外面', 'Your vault is for notes')}</h2>
-        <p>
-          {
-            t(
-              '题库、作答记录和音频缓存放在本机独立目录。只有你选择同步时，学习快照才会随私人笔记或指定的存储服务传输。',
-              'Keep resources, answers and audio caches outside the vault. Progress snapshots travel with your private notes or storage provider only when you choose to sync.',
-            )
-          }
-        </p>
-        <a class="link" href={url('guide') + '#sync'}
-          >{t('选择同步方式', 'Explore sync options')} <Icon name="arrow" size={17} /></a
-        >
-      </div><Diagram lang={lang} kind="folders" />
-    </section>
-  </div>
+  <section class="wrap section split">
+    <div>
+      <h2>{t('在另一台电脑恢复进度', 'Continue on another computer')}</h2>
+      <p>{t(
+        '题库、作答和音频缓存都放在笔记仓外。换电脑时，可以手动导入学习快照，也可以让快照随私人笔记同步。如果两端都有新记录，会先保留两份副本，等你核对。',
+        'Resources, answers and audio caches live outside your vault. Move a progress snapshot manually or sync it with your private notes. If both devices have new work, both copies are kept for comparison.',
+      )}</p>
+      <a class="link" href={url('guide') + '#sync'}>{t('选择同步方式', 'Compare sync options')}</a>
+    </div>
+    <Diagram lang={lang} kind="folders" />
+  </section>
 </div>
 <section class="wrap section">
-  <div class="section-title"><h2>{t('开始第一次练习', 'Start your first session')}</h2></div>
-  <div class="grid md:grid-cols-3 gap-9 steps">
+  <div class="section-title"><h2>{t('首次安装', 'First installation')}</h2></div>
+  <ol class="steps">
     {
       [
         [
@@ -248,16 +157,11 @@ const faqs = [
           ),
         ],
       ].map(([title, body], i) => (
-        <div>
-          <>
-            <span>0{i + 1}</span>
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </>
-        </div>
+        <li><span>{i + 1}</span><div><h3>{title}</h3><p>{body}</p></div></li>
       ))
     }
-  </div>
+  </ol>
+  <a class="link" href={url('guide') + '#setup'}>{t('查看完整安装步骤', 'Read the setup guide')}</a>
 </section>
 <section class="wrap faq">
   <h2>{t('常见问题', 'Common questions')}</h2><div>
@@ -274,7 +178,7 @@ const faqs = [
   </div>
 </section>
 <section class="last">
-  <h2>{t('把下一次练习带进 Obsidian', 'Ready to practice in Obsidian?')}</h2><a
-    class="button primary"
-    href={url('downloads')}>{t('前往下载中心', 'Go to downloads')} <Icon name="arrow" /></a>
+  <h2>{t('下载 IELTS Helper', 'Download IELTS Helper')}</h2>
+  <p>{t('插件、引擎和题库可以分别更新，下载中断后可续传。', 'Update the plugin, engine and resources separately. Interrupted downloads can resume.')}</p>
+  <a class="button primary" href={url('downloads')}>{t('前往下载中心', 'Go to downloads')}</a>
 </section>

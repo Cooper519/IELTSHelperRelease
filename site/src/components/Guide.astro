@@ -138,7 +138,7 @@ const help = [
           <li>
             <strong>{t('在线安装。', 'Install online. ')}</strong>{
               t(
-                '选择「GitHub Release → 完整资源包 → 一键安装引擎与资源」。公开下载无需填令牌。',
+                '将下载来源设为 GitHub Release，选择「完整资源包」，再点「一键安装引擎与资源」。公开下载无需填令牌。',
                 'Select GitHub Release, choose the full resource pack and install the engine and resources together. Public downloads require no token.',
               )
             }
@@ -155,13 +155,19 @@ const help = [
         <a class="button primary" href={url('downloads') + '#plugin'}
           ><Icon name="download" size={17} />{t('获取安装文件', 'Get installation files')}</a
         >
+        <details class="screen">
+          <summary>{t('查看初始化向导界面', 'View the setup wizard (Chinese UI)')}</summary>
+          <img src={`${import.meta.env.BASE_URL}setup.svg`} loading="lazy" width="580" height="697"
+            alt={t('向导示例：在本地路径下分别选择两个目录，在安装来源下选择 GitHub Release 和完整资源包。',
+              'The two folder fields appear first. Select GitHub Release and the full resource pack below them.')} />
+        </details>
       </section>
       <section id="offline">
         <h2>{sections.offline}</h2>
         <p>
           {
             t(
-              '先装插件。将整合 ZIP 复制到目标设备，不要解压。在向导选择「本地 ZIP / 离线目录 → 离线整合 ZIP」，点击「一键安装引擎与资源」。已有安装可直接选「导入离线整合包」。',
+              '先装插件。将整合 ZIP 复制到目标设备，不要解压。在向导中选择「本地 ZIP / 离线目录」，指定「离线整合 ZIP」，再点「一键安装引擎与资源」。已有安装可直接选「导入离线整合包」。',
               'Install the plugin first. Copy the bundle ZIP to the device without extracting it. In the wizard, choose local ZIP or offline directory, select the bundle, then install both components. For an existing setup, select Import offline bundle.',
             )
           }
@@ -191,8 +197,7 @@ const help = [
           }
         </p>
         <a class="link" href={url('downloads') + '#bundle'}
-          >{t('查看整合包和音频模式', 'Check the bundle and audio mode')}
-          <Icon name="arrow" size={16} /></a
+          >{t('查看整合包和音频模式', 'Check the bundle and audio mode')}</a
         >
       </section>
       <section id="notes">
@@ -206,6 +211,7 @@ const help = [
           }
         </p>
         <Diagram lang={lang} kind="folders" />
+        <a class="link" href={url('home') + '#demo'}>{t('试做并生成复盘笔记', 'Try an exercise and preview a note')}</a>
         <p>
           {t('复盘回写兼容两种学习目录布局：', 'Review notes support both folder layouts:')}
           <code>01-Projects / 02-Areas</code>

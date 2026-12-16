@@ -9,6 +9,7 @@ import Guide from '../components/Guide.astro';
 import Changelog from '../components/Changelog.astro';
 import Icon from '../components/Icon.astro';
 import '../styles/global.css';
+import '../styles/motion.css';
 
 /** Function：共用一次版本核对，生成全部静态页面。In：无。Out：路由与只读页面属性。
  * Errors / Side Effects：构建期读取清单和发行服务，校核冲突时停止。 */
@@ -153,11 +154,11 @@ const desc = {
           >
           <div class="flex flex-wrap gap-x-6 gap-y-3">
             {pages.slice(1).map((p) => <a href={url(p)}>{titles[p]}</a>)}
-            <a href={releases}>GitHub Releases ↗</a><a href={`https://github.com/${mirror}`}
-              >{t('BRAT 镜像', 'BRAT mirror')} ↗</a
+            <a href={releases}>GitHub Releases</a><a href={`https://github.com/${mirror}`}
+              >{t('BRAT 镜像', 'BRAT mirror')}</a
             >
             <a href={`https://github.com/${official}/blob/main/RELEASES.md`}
-              >{t('发布记录', 'Release index')} ↗</a
+              >{t('发布记录', 'Release index')}</a
             >
           </div>
         </div>
@@ -178,7 +179,11 @@ const desc = {
       const menu = document.querySelector<HTMLButtonElement>('#menu')!;
       const nav = document.querySelector<HTMLElement>('#nav')!;
       theme.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+      let themeTimer: number;
       theme.onclick = () => {
+        root.classList.add('switching');
+        clearTimeout(themeTimer);
+        themeTimer = window.setTimeout(() => root.classList.remove('switching'), 230);
         const dark = root.classList.toggle('dark');
         theme.setAttribute('aria-pressed', String(dark));
         try {

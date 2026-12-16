@@ -59,6 +59,8 @@ jobs:
           run_install: false
       - run: pnpm install --frozen-lockfile
       - run: pnpm test && pnpm check
+      - name: 根据原创英文脚本制作演示音频和逐句时间轴
+        run: bash scripts/audio.sh
       - name: 核对公开附件并生成静态页面
         env:
           GITHUB_TOKEN: ${{ github.token }}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 696.5" font-family="system-ui, sans-serif">
+  <title>初始化向导（示例环境）</title>
+  <style>
+    :root{--paper:#fff;--ink:#0d1933;--muted:#52627a;--line:#d4dfef;--wash:#edf2fd;--blue:#3974e4}
+    @media(prefers-color-scheme:dark){:root{--paper:#101827;--ink:#f1f5ff;--muted:#acbcd3;--line:#384966;--wash:#192d50;--blue:#81b2ff}}
+  </style>
+  <rect x="0" y="0" width="580" height="696.5" rx="0" fill="var(--paper)"/>
+  <text x="18" y="52.6" fill="var(--ink)" font-size="28.8px" font-weight="700">初始化 IELTS Helper</text>
+  <text x="18" y="97.9" fill="var(--ink)" font-size="17.6px" font-weight="700">本地路径</text>
+  <text x="18" y="129.2" fill="var(--ink)" font-size="14.4px" font-weight="400">Vault 外数据目录</text>
+  <rect x="18" y="138.3" width="536" height="31" rx="5" fill="var(--paper)" stroke="var(--line)"/>
+  <rect x="18" y="177.3" width="536" height="33.6" rx="7" fill="var(--paper)" stroke="var(--line)"/>
+  <text x="263.5" y="199.1" fill="var(--ink)" font-size="16px" font-weight="400">浏览…</text>
+  <text x="18" y="237.6" fill="var(--ink)" font-size="14.4px" font-weight="400">当前 Vault 的学习目录</text>
+  <rect x="18" y="246.7" width="536" height="31" rx="5" fill="var(--paper)" stroke="var(--line)"/>
+  <rect x="18" y="285.7" width="536" height="33.6" rx="7" fill="var(--paper)" stroke="var(--line)"/>
+  <text x="263.5" y="307.5" fill="var(--ink)" font-size="16px" font-weight="400">浏览…</text>
+  <path d="M18 336.3v10l8-5z" fill="var(--muted)"/>
+  <text x="34.9" y="347.1" fill="var(--muted)" font-size="16px" font-weight="400">连接已有安装或导入旧配置</text>
+  <text x="18" y="380.6" fill="var(--ink)" font-size="17.6px" font-weight="700">安装来源</text>
+  <text x="18" y="412" fill="var(--ink)" font-size="14.4px" font-weight="400">初始化来源</text>
+  <rect x="18" y="421.1" width="544" height="33" rx="5" fill="var(--paper)" stroke="var(--line)"/>
+  <text x="30" y="442.6" fill="var(--ink)" font-size="14.4px" font-weight="400">GitHub Release</text>
+  <path d="M549 435.6l4 4 4-4" stroke="var(--ink)" stroke-width="1.6" fill="none"/>
+  <text x="18" y="480.8" fill="var(--ink)" font-size="14.4px" font-weight="400">GitHub 访问令牌（可选）</text>
+  <rect x="18" y="489.9" width="544" height="31" rx="5" fill="var(--paper)" stroke="var(--line)"/>
+  <path d="M18 537.9v10l8-5z" fill="var(--muted)"/>
+  <text x="34.9" y="548.7" fill="var(--muted)" font-size="16px" font-weight="400">网络代理与连接测试</text>
+  <text x="18" y="579.6" fill="var(--ink)" font-size="14.4px" font-weight="400">资源包型</text>
+  <rect x="18" y="588.7" width="544" height="33" rx="5" fill="var(--paper)" stroke="var(--line)"/>
+  <text x="30" y="610.2" fill="var(--ink)" font-size="14.4px" font-weight="400">完整资源包（图片齐全，音频模式以清单为准）</text>
+  <path d="M549 603.2l4 4 4-4" stroke="var(--ink)" stroke-width="1.6" fill="none"/>
+  <rect x="18" y="633.7" width="162" height="33.6" rx="7" fill="#2563eb" stroke="var(--line)"/>
+  <text x="27" y="655.5" fill="#fff" font-size="16px" font-weight="400">一键安装引擎与资源</text>
+  <rect x="186.4" y="633.7" width="82" height="33.6" rx="7" fill="var(--paper)" stroke="var(--line)"/>
+  <text x="195.4" y="655.5" fill="var(--ink)" font-size="16px" font-weight="400">稍后配置</text>
+</svg>

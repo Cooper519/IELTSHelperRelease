@@ -1,0 +1,50 @@
+/** Module：官网操作反馈。Flow：当前页、练习与辅助功能状态 → 有限时长的过渡。
+ * Invariants：动画不负责改变可见性或计时，关闭动效时可以立即操作。 */
+@keyframes appear {
+  from { opacity: .4; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes focus-text {
+  from { background-color: transparent; }
+  to { background-color: var(--highlight); }
+}
+@keyframes replace-text {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+button[data-copy] { position: relative; }
+button[data-copied]::after {
+  content: attr(data-copied);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--paper);
+}
+.copy-repo[data-copied]::after { background: var(--wash); }
+@media (min-width: 791px) {
+  nav a[aria-current]::after {
+    content: '';
+    height: 2px;
+    background: currentColor;
+    position: absolute;
+    inset: auto 0 -10px;
+    view-transition-name: current-page;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-group(current-page) { animation-duration: 180ms; }
+  html.switching, .switching :is(.mast, .soft-bg, .bench-bar, #demo, .sample-note, article, footer, p, .diagram, .sheet, textarea) {
+    transition: color .2s ease-out, background-color .2s ease-out, border-color .2s ease-out;
+  }
+  .intro-copy, #demo { animation: replace-text .3s ease-out; }
+  #demo [role=tabpanel]:not([hidden]), #demo fieldset:not([hidden]), #demo .result:not([hidden]),
+  nav.open, details[open] > :not(summary) { animation: appear .18s ease-out; }
+  #demo :is(.evidence, mark, #transcript [aria-current]) { animation: focus-text .2s ease-out; }
+  button[data-copied]::after { animation: replace-text .15s ease-out; }
+}

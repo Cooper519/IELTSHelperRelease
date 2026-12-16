@@ -71,9 +71,9 @@ const advice = {
         <Files lang={lang} files={plugin.files} extras={plugin.extras} featured />
       </article>
       <article>
-        <h3><a href={`https://github.com/${mirror}`}>{t('通过 BRAT 安装', 'Install via BRAT')} ↗</a></h3>
+        <h3><a href={`https://github.com/${mirror}`}>{t('通过 BRAT 安装', 'Install via BRAT')}</a></h3>
         <p class:list={['status', status.state]} data-status={status.state}>
-          BRAT {status.version} · {advice[status.state]}
+          BRAT {status.version} {advice[status.state]}
         </p>
         {
           ['synced', 'behind'].includes(status.state) && (
@@ -95,7 +95,7 @@ const advice = {
           )
         }
         <p class="caption">
-          {t('版本检查', 'Checked')} · {data.checked.slice(0, 16).replace('T', ' ')} UTC
+          {t('版本检查', 'Checked')} {data.checked.slice(0, 16).replace('T', ' ')} UTC
         </p>
       </article>
     </div>
@@ -103,7 +103,7 @@ const advice = {
   <section id="engine">
     <h2><span>2</span>{t('安装引擎和题库', 'Install the engine and resources')}</h2>
     <div class="pair">
-      <article class="recommended">
+      <article>
         <h3>{t('在线安装', 'Online setup')} <small>{t('推荐', 'Recommended')}</small></h3>
         <p>
           {
@@ -119,7 +119,7 @@ const advice = {
           {resources.version}<br />{audio(resources.audio)}
         </p>
         <a class="link" href={url('guide') + '#setup'}
-          >{t('查看安装步骤', 'View instructions')} <Icon name="arrow" size={17} /></a
+          >{t('查看安装步骤', 'View instructions')}</a
         >
       </article>
       <article id="bundle">
@@ -163,11 +163,17 @@ const advice = {
     <h2><span>3</span>{t('打开机考终端', 'Open the practice workspace')}</h2><p>
       {
         t(
-          '有旧进度时先恢复学习快照，再从 Obsidian 打开机考终端。已经装好？在「更新与资源」中检查更新即可。',
-          'Restore any previous progress before you start. If you’re already set up, check for updates in the plugin instead.',
+          '有旧进度时先恢复学习快照，再从 Obsidian 打开机考终端。以后在插件设置的「更新与资源」中检查更新。',
+          'Restore any previous progress before opening the workspace in Obsidian. For future updates, open Updates and resources in the plugin settings.',
         )
       }
     </p>
+    <details class="screen">
+      <summary>{t('查看「检查更新」的位置', 'Find the update button (Chinese UI)')}</summary>
+      <img src={`${import.meta.env.BASE_URL}updates.svg`} loading="lazy" width="678" height="220"
+        alt={t('插件设置示例：在「更新与资源」页签的组件更新区，点击左侧的「检查更新」。',
+          'Select the first tab. Check for updates is the left button under Component updates.')} />
+    </details>
   </section>
   <section id="files">
     <h2>{t('分组件下载', 'Individual downloads')}</h2>
@@ -221,7 +227,7 @@ const advice = {
           {entries[kind].slice(1).map((row) => (
             <div class="archive">
               <h3>
-                <a href={row.url}>{row.version} ↗</a> <small>{row.publishedAt.slice(0, 10)}</small>
+                <a href={row.url}>{row.version}</a> <small>{row.publishedAt.slice(0, 10)}</small>
               </h3>
               {row.audio && (
                 <p>
@@ -235,7 +241,7 @@ const advice = {
         </details>
       ))
     }
-    <a href={releases} class="link">{t('查看全部正式发布记录', 'See all releases')} ↗</a>
+    <a href={releases} class="link">{t('查看 GitHub 发布记录', 'View releases on GitHub')}</a>
   </section>
   <div
     id="notice"
@@ -261,10 +267,16 @@ const advice = {
         } catch {
           /* 保留可手工复制的文本 */
         }
-        notice.textContent = `${copied ? notice.dataset.success : notice.dataset.failure} · ${value}`;
+        document.querySelector('[data-copied]')?.removeAttribute('data-copied');
+        if (copied) button.dataset.copied = notice.dataset.success;
+        notice.textContent = copied ? notice.dataset.success! : `${notice.dataset.failure}: ${value}`;
+        notice.classList.toggle('sr-only', copied);
         notice.hidden = false;
         clearTimeout(timer);
-        timer = window.setTimeout(() => (notice.hidden = true), copied ? 2600 : 15000);
+        timer = window.setTimeout(() => {
+          notice.hidden = true;
+          delete button.dataset.copied;
+        }, copied ? 1800 : 15000);
       }),
   );
 </script>
@@ -309,8 +321,7 @@ const advice = {
   article {
     padding: 26px 28px;
     border: 1px solid var(--line);
-    border-radius: 18px;
-    box-shadow: var(--shadow);
+    border-radius: 10px;
     min-width: 0;
   }
   article p,
@@ -319,7 +330,7 @@ const advice = {
     font-size: 15px;
   }
   article .caption {
-    font-size: 12px;
+    font-size: 13px;
     margin-bottom: 0;
   }
   .status {
@@ -329,10 +340,7 @@ const advice = {
   .synced {
     color: var(--green);
   }
-  .recommended {
-    background: linear-gradient(150deg, var(--soft), var(--paper));
-    border-color: var(--tint);
-  }
+  article h3 a, .archive h3 a { color: var(--blue); }
   small {
     color: var(--blue);
     font-size: 14px;
@@ -361,7 +369,7 @@ const advice = {
   #history > .link {
     margin-top: 24px;
   }
-  #notice {
+  #notice:not(.sr-only) {
     position: fixed;
     bottom: 26px;
     left: 50%;

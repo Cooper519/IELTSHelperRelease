@@ -15,6 +15,15 @@ for (const lang of ['en', 'zh'] as const) {
     files.set(base + part, html);
     assert.ok(html.includes(`<html lang="${lang === 'en' ? 'en' : 'zh-CN'}"`), `语言不符：${part}`);
     assert.equal(html.match(/<h1\b/g)?.length, 1);
+    assert.doesNotMatch(html, /[↗→⋯✓]/, `页面仍有装饰符号：${part}`);
+    if (page === 'home') {
+      assert.match(html, /id="demo"/);
+      assert.equal(html.match(/type="radio"/g)?.length, 12);
+      assert.doesNotMatch(html, /<input[^>]*\schecked\b/);
+      for (const file of ['harbour.wav', 'harbour.vtt']) {
+        assert.ok(html.includes(`src="${base}${file}"`), `缺少精听资源：${file}`);
+      }
+    }
     assert.ok(
       !/\d+\s*(?:道|篇|张图表|个词条|prompts\b|passages\b|questions\b)/i.test(html),
       '发现题量统计',
@@ -53,4 +62,24 @@ for (const [page, html] of files) {
     if (url.hash) assert.ok(target?.includes(`id="${url.hash.slice(1)}"`), `页面锚点不存在：${page}`);
   }
 }
-console.log(new Date().toISOString(), `已核对 ${files.size} 个页面、链接及语言边界`);
+// 逐句核对原稿、时间范围和二进制帧数，避免把过期字幕与新音频一起部署。
+const script: string[] = JSON.parse(readFileSync('src/data/listening.json', 'utf8'));
+const wav = readFileSync('dist/harbour.wav');
+const vtt = readFileSync('dist/harbour.vtt', 'utf8').replaceAll('\r\n', '\n');
+assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
+assert.equal(wav.toString('ascii', 8, 12), 'WAVE');
+assert.equal(wav.readUInt32LE(40), wav.length - 44);
+const duration = (wav.length - 44) / wav.readUInt32LE(28);
+assert.ok(duration >= 15 && duration <= 25);
+const cues = [...vtt.matchAll(/^(\d+)\n00:00:([\d.]+) --> 00:00:([\d.]+)\n(.+)$/gm)];
+assert.equal(cues.length, script.length);
+let end = 0;
+cues.forEach(([, id, start, stop, line], i) => {
+  assert.equal(Number(id), i);
+  assert.equal(line, script[i]);
+  assert.equal(Number(start), end);
+  assert.ok(Number(stop) > end);
+  end = Number(stop);
+});
+assert.ok(Math.abs(end - duration) <= .001);
+console.log(new Date().toISOString(), `已核对 ${files.size} 个页面、链接、语言边界和 ${duration.toFixed(2)} 秒精听素材`);
