@@ -1,0 +1,557 @@
+---
+/** Module：可切换阅读、听力和复盘的学习终端预览。
+ * Flow：语言与用户选择 → 静态 SVG 画面切换。Invariants：文章、图和批注均为示例，不读取学习记录。 */
+import { text, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+interface Props {
+  lang: Lang;
+}
+const t = text(Astro.props.lang);
+const modes = [t('阅读练习', 'Reading'), t('听力精听', 'Listening'), t('错题复盘', 'Review')];
+const tools = [
+  t('学习首页', 'Overview'),
+  t('听力', 'Listening'),
+  t('阅读', 'Reading'),
+  t('写作', 'Writing'),
+  t('口语', 'Speaking'),
+  t('练习记录', 'History'),
+  t('词汇中心', 'Vocabulary'),
+];
+const icons = [
+  'M-8 0 0-7 8 0V8H-8ZM-2 8V2H2V8',
+  'M-8 4V0A8 8 0 0 1 8 0V4M-8 1H-5V7H-8ZM8 1H5V7H8Z',
+  'M0-5Q-4-8-9-6V6Q-4 4 0 7Q4 4 9 6V-6Q4-8 0-5V7',
+  'M-7 3 4-8 8-4-3 7-8 8ZM1-5 5-1',
+  'M-3-5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0ZM-7 0a7 6 0 0 0 14 0M0 6V9',
+  'M-7-4A8 8 0 1 1-7 4M-8-8V-3H-3M0-4V1L3 3',
+  'M-8-7H5V7H-8ZM-5-3H1M-5 0H0M8-4V7',
+];
+const selections = [2, 1, 5];
+const answers = [
+  'They grow taller in open spaces.',
+  'They share resources below ground.',
+  'They compete for the same light.',
+  'They store water in their leaves.',
+];
+---
+
+<figure class="window" aria-label={t('学习工作台示意', 'Study workspace preview')}>
+  <div class="top">
+    <div class="logo">
+      <img src={import.meta.env.BASE_URL + 'favicon.svg'} width="23" height="23" alt="" />IELTS Helper
+    </div>
+    <div class="switcher" role="group" aria-label={t('切换预览', 'Switch preview')}>
+      {
+        modes.map((m, i) => (
+          <button aria-pressed={i === 0 ? 'true' : 'false'} data-mode={i}>
+            {m}
+          </button>
+        ))
+      }
+    </div>
+    <div class="timer"><Icon name="clock" size={16} />18:42 <span>⋯</span></div>
+  </div>
+  <div class="crop">
+    <svg
+      class="screen"
+      viewBox="0 0 1100 476"
+      fill="none"
+      role="img"
+      aria-label={t(
+        '原创森林主题练习：原文、答题区和复盘笔记',
+        'A sample exercise about forests, with a passage, questions and review notes',
+      )}
+    >
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1"
+          ><stop stop-color="var(--sky)"></stop><stop offset="1" stop-color="var(--mist)"
+          ></stop></linearGradient
+        >
+        <linearGradient id="ridge" x2="0" y2="1"
+          ><stop stop-color="#427fb2"></stop><stop offset="1" stop-color="#87c1d1"
+          ></stop></linearGradient
+        >
+        <linearGradient id="lake" x2="0.15" y2="1"
+          ><stop stop-color="#aecedc"></stop><stop offset="1" stop-color="#4b91a7"
+          ></stop></linearGradient
+        >
+        <clipPath id="forest"><rect width="422" height="139" rx="9"></rect></clipPath>
+        <path
+          id="pine"
+          d="M0 0-3 11-1 10-6 17-3 16-8 24-4 23-10 31-6 30-13 41-8 39-16 51-2 49-2 57H2L2 49 16 51 8 39 13 41 6 30 10 31 4 23 8 24 3 16 6 17 1 10 3 11Z"
+        ></path>
+      </defs>
+      <path fill="var(--wash)" d="M0 0h170v476H0z"></path><path
+        stroke="var(--line)"
+        d="M170 0V476M649 0V476"></path>
+      <text x="24" y="36" class="tiny">{t('学习工作台', 'WORKSPACE')}</text>
+      <text x="24" y="301" class="tiny">{t('个人学习', 'MY STUDY')}</text>
+      {
+        tools.map((tool, i) => (
+          <g transform={`translate(0 ${67 + i * 44 + (i > 4 ? 46 : 0)})`}>
+            <path
+              d={icons[i]}
+              transform="translate(33 0)"
+              stroke="var(--muted)"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <text x="55" y="5" class="sidebar">
+              {tool}
+            </text>
+          </g>
+        ))
+      }
+      {
+        modes.map((_, i) => (
+          <g data-panel={i} style={i ? 'display:none' : undefined}>
+            <g transform={`translate(0 ${67 + selections[i] * 44 + (i === 2 ? 46 : 0)})`}>
+              <rect x="12" y="-19" width="146" height="38" rx="7" fill="var(--tint)" />
+              <path
+                d={icons[selections[i]]}
+                transform="translate(33 0)"
+                stroke="var(--blue)"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <text x="55" y="5" class="sidebar" style="fill:var(--blue);font-weight:650">
+                {tools[selections[i]]}
+              </text>
+            </g>
+            <text x="199" y="39" class="label">
+              {
+                [
+                  'READING PASSAGE  1',
+                  'LISTENING  /  PART  1',
+                  t('阅读复盘    /    笔记', 'READING  /  REVIEW'),
+                ][i]
+              }
+            </text>
+            <text x="199" y="79" class="headline">
+              {
+                [
+                  'The hidden life of trees',
+                  'A walk in the woods',
+                  t('我的复盘笔记', 'My review notes'),
+                ][i]
+              }
+            </text>
+            <text x="678" y="49" class="qheading">
+              {['Questions 1–4', 'Questions 1–3', t('词汇与表达', 'Words in context')][i]}
+            </text>
+            <text x="678" y="78" class="caption">
+              {
+                [
+                  'Choose the correct letter, A, B, C or D.',
+                  'Complete the notes below.',
+                  t('从复盘笔记加入词汇中心', 'From review notes to your vocabulary'),
+                ][i]
+              }
+            </text>
+          </g>
+        ))
+      }
+      <g data-panel="0">
+        <g transform="translate(199 101)" clip-path="url(#forest)">
+          <path fill="url(#sky)" d="M0 0h422v139H0z"></path><circle
+            cx="292"
+            cy="43"
+            r="23"
+            fill="var(--sun)"></circle>
+          <path
+            fill="#fff"
+            opacity=".53"
+            d="M0 37q54-6 69-1t72 4l-141 2ZM198 22l63 3-46 1-55-2zM320 34l70-6 44 4v4Z"></path>
+          <path
+            fill="#a3c4d7"
+            d="M0 62 49 28 93 52 131 23 143 28 157 17 183 41 198 48 227 32 270 56 308 42 330 52 353 36 393 46 422 19V118H0Z"
+          ></path>
+          <path fill="#e8f6ff" d="m109 40 22-17 12 5 14-11 26 24-24-15 3 12-14-8-21 8 5-9Z"></path>
+          <path
+            fill="url(#ridge)"
+            d="M0 49 32 30 68 50 82 44 117 68 178 44 207 67 238 52 271 72 347 41 365 48 422 20V117H0Z"
+          ></path>
+          <path fill="#37739b" d="M0 38Q57 58 87 58T169 77L206 89 231 85Q312 72 338 58L422 35V99H0Z"
+          ></path>
+          <path fill="#216087" d="M0 59Q92 68 116 83L214 95 286 89 349 74 422 52V108H0Z"></path>
+          <path fill="url(#lake)" d="M0 96H422V139H0Z"></path>
+          <path
+            stroke="#d6ecf0"
+            opacity=".7"
+            d="M128 99H330M253 103h53m-18 4h-63m-63 2h41m36 3h66m-37 4h-19m-58 3h35m27 6h23"></path>
+          {
+            [0, 1].map((side) => (
+              <g transform={side ? 'translate(422 0) scale(-1 1)' : ''}>
+                <path fill="#104766" d="M0 76 79 91 157 98 215 107 0 105Z" />
+                {Array.from({ length: 52 }, (_, j) => (
+                  <use
+                    href="#pine"
+                    fill={j % 2 ? '#1a536d' : '#134d6c'}
+                    transform={`translate(${j * 3.75} ${63 + Math.sin(j * 13 + side) * 6 + j * 0.7}) scale(${0.72 - j * 0.012})`}
+                  />
+                ))}
+                <path fill="#0f3a54" d={`M0 89Q70 106 ${side ? 143 : 125} 116L0 126Z`} />
+                {Array.from({ length: 20 }, (_, j) => (
+                  <use
+                    href="#pine"
+                    fill={j % 4 ? '#0f405c' : '#175371'}
+                    transform={`translate(${j * 6.7} ${37 + Math.sin(j * 1.7 + side * 5) * 15 + j * 3.8}) scale(${1.6 - j * 0.07})`}
+                  />
+                ))}
+                <path fill="#092b46" d="M0 115Q53 129 91 134L138 139H0Z" />
+                {Array.from({ length: 10 }, (_, j) => (
+                  <use
+                    href="#pine"
+                    fill="#092b46"
+                    transform={`translate(${j * 10} 142) scale(${2.4 + Math.cos(j * 9 + side) * 0.24 - j * 0.21}) translate(0 -51)`}
+                  />
+                ))}
+              </g>
+            ))
+          }
+          <path
+            stroke="#193f65"
+            stroke-linecap="round"
+            d="M224 26q4 0 6 4 2-5 7-5m-30 9q3 0 4 3 1-3 5-3m19-17q2 0 4 2 1-3 4-3"></path>
+        </g>
+        <rect x="198" y="282" width="199" height="22" rx="3" fill="var(--highlight)"></rect>
+        {
+          [
+            'Beneath the forest floor, a quiet exchange takes place.',
+            'Through networks of fungi, trees can pass nutrients to',
+            'one another. This underground system connects roots',
+            'that may be many metres apart.',
+            '',
+            'A young seedling in the shade receives little sunlight.',
+            'Nearby trees can help it survive by sharing carbon.',
+          ].map((line, i) => (
+            <text x="199" y={271 + i * 29} class="passage">
+              {line}
+            </text>
+          ))
+        }
+        <rect x="677" y="108" width="26" height="26" rx="6" fill="var(--tint)"></rect><text
+          x="686"
+          y="126"
+          class="label">1</text
+        >
+        <text x="715" y="126" class="question">How do trees help each other?</text>
+        {
+          answers.map((s, i) => (
+            <g transform={`translate(678 ${151 + i * 54})`}>
+              <rect
+                width="392"
+                height="44"
+                rx="8"
+                fill={i === 1 ? 'var(--soft)' : 'none'}
+                stroke={i === 1 ? 'var(--blue)' : 'var(--line)'}
+                stroke-width={i === 1 ? 1.5 : 1}
+              />
+              <circle
+                cx="24"
+                cy="22"
+                r="8"
+                stroke={i === 1 ? 'var(--blue)' : 'var(--quiet)'}
+                stroke-width="1.4"
+                fill="none"
+              />
+              {i === 1 && <circle cx="24" cy="22" r="4.8" fill="var(--blue)" />}
+              <text
+                x="47"
+                y="27"
+                class="answer"
+                style={i === 1 ? 'fill:var(--blue);font-weight:600' : ''}
+              >
+                <>
+                  <tspan font-weight="650">{['A', 'B', 'C', 'D'][i]}</tspan>
+                  <tspan dx="12">{s}</tspan>
+                </>
+              </text>
+            </g>
+          ))
+        }
+        <path d="M678 380H1070" stroke="var(--line)"></path>
+        {
+          [1, 2, 3, 4].map((n, i) => (
+            <g transform={`translate(${678 + i * 44} 406)`}>
+              <>
+                <rect width="34" height="34" rx="7" fill={i ? 'var(--wash)' : 'var(--accent)'} />
+                <text class="answer" style={i ? '' : 'fill:white'} x="17" y="22" text-anchor="middle">
+                  {n}
+                </text>
+              </>
+            </g>
+          ))
+        }
+        <text x="1068" y="428" text-anchor="end" class="label">{t('下一题  →', 'Next  →')}</text>
+      </g>
+      <g data-panel="1" style="display:none">
+        <rect x="199" y="104" width="422" height="126" rx="12" fill="var(--soft)"></rect>
+        {
+          Array.from({ length: 85 }, (_, i) => {
+            const height = 8 + Math.abs(Math.sin(i * 0.19) * Math.cos(i * 13)) * 64;
+            return (
+              <rect
+                x={221 + i * 4.42}
+                y={157 - height / 2}
+                width="2.6"
+                height={height}
+                rx="1.3"
+                fill={i < 37 ? 'var(--blue)' : 'var(--quiet)'}
+              />
+            );
+          })
+        }
+        <text x="222" y="212" class="label">00:34</text><text x="550" y="212" class="caption">01:18</text
+        >
+        <text x="199" y="280" class="qheading">{t('原文跟读', 'Transcript')}</text>
+        <rect x="199" y="340" width="391" height="30" rx="4" fill="var(--highlight)"></rect>
+        {
+          [
+            'Welcome to the woodland trail. Before we set off,',
+            'please meet your guide at the south gate.',
+            'We will follow the river as far as the old bridge.',
+          ].map((s, i) => (
+            <text class="passage" x="199" y={322 + i * 38}>
+              {s}
+            </text>
+          ))
+        }
+        {
+          ['Meeting point', 'Route', 'Destination'].map((s, i) => (
+            <g transform={`translate(679 ${135 + i * 103})`}>
+              <>
+                <text class="question">
+                  {i + 1}. {s}
+                </text>
+                <rect y="18" width="392" height="44" rx="6" stroke="var(--line)" />
+                <text class="answer" x="16" y="46">
+                  {['south gate', 'river', ''][i]}
+                </text>
+              </>
+            </g>
+          ))
+        }
+      </g>
+      <g data-panel="2" style="display:none">
+        <rect x="199" y="105" width="422" height="133" rx="10" fill="var(--wash)"></rect>
+        <text x="222" y="140" class="question">How do trees help each other?</text>
+        <text x="222" y="179" class="caption">{t('我的选择', 'My answer')}　A</text>
+        <text x="222" y="211" class="label">{t('正确答案', 'Answer')}　B　·　They share resources.</text>
+        <text x="199" y="290" class="qheading">{t('我的思考', 'Personal notes')}</text>
+        <text x="199" y="332" class="answer"
+          >{
+            t('题干中的 help each other 对应原文中的', 'The clue for “help each other” is the phrase')
+          }</text
+        >
+        <text x="199" y="361" class="answer">“pass nutrients to one another”.</text>
+        <text x="199" y="422" class="label">✓　{t('已写入 Obsidian', 'Saved to Obsidian')}</text>
+        {
+          ['beneath', 'nutrient', 'seedling'].map((s, i) => (
+            <g transform={`translate(679 ${141 + i * 104})`}>
+              <>
+                <text class="qheading">{s}</text>
+                <text class="caption" y="32">
+                  {
+                    [
+                      t('在……下方', 'below something'),
+                      t('营养物质', 'a substance needed for growth'),
+                      t('幼苗', 'a young plant'),
+                    ][i]
+                  }
+                </text>
+                <path d="M0 54h392" stroke="var(--line)" />
+              </>
+            </g>
+          ))
+        }
+      </g>
+    </svg>
+  </div>
+</figure>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-mode]');
+  buttons.forEach(
+    (button) =>
+      (button.onclick = () => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(button === b)));
+        document
+          .querySelectorAll<SVGGElement>('[data-panel]')
+          .forEach((p) => (p.style.display = p.dataset.panel === button.dataset.mode ? '' : 'none'));
+      }),
+  );
+</script>
+<style>
+  .window {
+    --sky: #91c9f5;
+    --mist: #fff6e3;
+    --sun: #fff5cc;
+    --highlight: #ffeb9a;
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: left;
+    border-radius: 18px;
+    border: 1px solid var(--frame);
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow:
+      0 24px 64px -20px #17479930,
+      0 5px 16px #1028780b,
+      0 0 0 7px var(--frost);
+  }
+  :global(.dark) .window {
+    --sky: #133263;
+    --mist: #787ebd;
+    --sun: #f3e2cd;
+    --highlight: #715822;
+  }
+  .top,
+  .logo,
+  .timer,
+  .switcher {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .top {
+    height: 62px;
+    justify-content: space-between;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .logo {
+    font-weight: 730;
+    letter-spacing: -0.035em;
+    font-size: 15px;
+  }
+  .switcher {
+    background: var(--wash);
+    padding: 4px;
+    gap: 2px;
+    border-radius: 10px;
+  }
+  .switcher button {
+    padding: 6px 17px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 7px;
+    line-height: 1.5;
+  }
+  .switcher button[aria-pressed='true'] {
+    background: var(--paper);
+    color: var(--blue);
+    box-shadow: 0 1px 5px #14245320;
+  }
+  .switcher button:hover {
+    color: var(--blue);
+  }
+  .timer {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer span {
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin-left: 20px;
+  }
+  .screen {
+    width: 100%;
+    display: block;
+  }
+  text {
+    fill: var(--ink);
+  }
+  .tiny,
+  .caption,
+  .sidebar {
+    fill: var(--muted);
+    font-size: 14px;
+  }
+  .tiny {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .sidebar {
+    font-weight: 500;
+    font-size: 15px;
+  }
+  .label {
+    font-weight: 650;
+    fill: var(--blue);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+  .headline {
+    font:
+      bold 30px Georgia,
+      serif;
+  }
+  .qheading {
+    font-size: 21px;
+    font-weight: 690;
+    letter-spacing: -0.02em;
+  }
+  .question {
+    font-size: 17px;
+    font-weight: 620;
+  }
+  .answer {
+    font-size: 15px;
+  }
+  .passage {
+    font:
+      17px Georgia,
+      serif;
+  }
+  @media (max-width: 800px) {
+    .top {
+      padding: 0 12px;
+      height: 52px;
+    }
+    .timer span {
+      display: none;
+    }
+    .switcher button {
+      padding: 6px 10px;
+    }
+    .timer,
+    .logo {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 640px) {
+    .window {
+      max-width: 460px;
+      border-radius: 14px;
+    }
+    .top {
+      justify-content: center;
+      padding: 0 8px;
+    }
+    .logo,
+    .timer {
+      display: none;
+    }
+    .switcher {
+      width: 100%;
+    }
+    .switcher button {
+      flex: 1;
+      padding-inline: 1px;
+    }
+    .crop {
+      overflow: hidden;
+    }
+    .screen {
+      width: 230%;
+      max-width: none;
+      margin-left: -35.7%;
+    }
+  }
+</style>

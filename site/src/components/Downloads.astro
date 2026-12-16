@@ -1,0 +1,400 @@
+---
+/** Module：按首次安装顺序提供插件与引擎题库，再列出当前及历史附件。
+ * Flow：镜像实查、清单和整合包 → 安装建议、复制交互及明确的音频条件。 */
+import { labels, type Lang } from '../i18n';
+import { kinds, mirror, releases } from '../data/catalog';
+import type { Portal } from '../data/releases';
+import Icon from './Icon.astro';
+import Files from './Files.astro';
+interface Props {
+  lang: Lang;
+  data: Portal;
+}
+const { lang, data } = Astro.props;
+const { entries, status, media } = data;
+const { t, titles, url, parts } = labels(lang);
+const plugin = entries.plugin[0],
+  server = entries.server[0],
+  resources = entries.resources[0];
+const audio = (mode?: string) =>
+  mode === 'offline'
+    ? t('包含离线录音。', 'Recordings included.')
+    : t(
+        '录音按需缓存，每段首次播放需联网。',
+        'Audio is cached on demand. Each recording needs internet access on first play.',
+      );
+const advice = {
+  synced: t('与官方版本一致', 'Matches the official release'),
+  behind: t(
+    `官方最新为 ${plugin.version}，请优先下载官方 ZIP。`,
+    `Official version: ${plugin.version}. Use the official ZIP for the latest plugin.`,
+  ),
+  unavailable: t(
+    '暂时无法确认镜像版本，请下载官方 ZIP。',
+    'Mirror status unavailable. Use the official ZIP.',
+  ),
+  inconsistent: t(
+    '镜像版本或安装附件异常，请使用官方 ZIP。',
+    'Mirror metadata or files are inconsistent. Use the official ZIP.',
+  ),
+};
+---
+
+<div class="wrap inner downloads">
+  <div class="page-intro">
+    <h1>{titles.downloads}</h1><p>
+      {
+        t(
+          '需要 Obsidian 桌面版，支持 Windows x64、Apple 芯片和 Intel 芯片的 Mac。',
+          'Requires Obsidian desktop on Windows x64 or a Mac with Apple silicon or Intel.',
+        )
+      }
+    </p>
+    <div class="jump">
+      <a href="#plugin">{t('安装插件', 'Install plugin')}</a><a href="#engine"
+        >{t('引擎与题库', 'Engine & resources')}</a
+      ><a href="#files">{t('分组件下载', 'Individual files')}</a><a href="#history"
+        >{t('历史版本', 'Previous releases')}</a>
+    </div>
+  </div>
+  <section id="plugin">
+    <h2><span>1</span>{t('先安装 Obsidian 插件', 'Install the Obsidian plugin')}</h2>
+    <div class="pair">
+      <article>
+        <h3>{t('官方插件', 'Official plugin')} <small>{plugin.version}</small></h3>
+        <p>
+          {t('解压后将三个文件放入笔记仓的', 'Unzip all three files into your vault at')}
+          <code>.obsidian/plugins/ielts-helper/</code>{
+            t('，再到「第三方插件」中启用。', ', then enable IELTS Helper under Community plugins.')
+          }
+        </p>
+        <Files lang={lang} files={plugin.files} extras={plugin.extras} featured />
+      </article>
+      <article>
+        <h3><a href={`https://github.com/${mirror}`}>{t('通过 BRAT 安装', 'Install via BRAT')} ↗</a></h3>
+        <p class:list={['status', status.state]} data-status={status.state}>
+          BRAT {status.version} · {advice[status.state]}
+        </p>
+        {
+          ['synced', 'behind'].includes(status.state) && (
+            <>
+              <p>
+                {t('在 BRAT 的 Add beta plugin 中输入：', 'In BRAT, select Add beta plugin and enter:')}
+              </p>
+              <button
+                data-copy={mirror}
+                class="copy-repo"
+                aria-label={t('复制 BRAT 仓库地址', 'Copy BRAT repository')}
+              >
+                <>
+                  <code>{mirror}</code>
+                  <Icon name="copy" size={17} />
+                </>
+              </button>
+            </>
+          )
+        }
+        <p class="caption">
+          {t('版本检查', 'Checked')} · {data.checked.slice(0, 16).replace('T', ' ')} UTC
+        </p>
+      </article>
+    </div>
+  </section>
+  <section id="engine">
+    <h2><span>2</span>{t('安装引擎和题库', 'Install the engine and resources')}</h2>
+    <div class="pair">
+      <article class="recommended">
+        <h3>{t('在线安装', 'Online setup')} <small>{t('推荐', 'Recommended')}</small></h3>
+        <p>
+          {
+            t(
+              '在插件初始化向导中，选择 GitHub Release 和「完整资源包」，点击「一键安装引擎与资源」。',
+              'In the setup wizard, select GitHub Release and the full resource pack, then install the engine and resources together.',
+            )
+          }
+        </p>
+        <p>
+          {parts.server}
+          {server.version} · {parts.resources}
+          {resources.version}<br />{audio(resources.audio)}
+        </p>
+        <a class="link" href={url('guide') + '#setup'}
+          >{t('查看安装步骤', 'View instructions')} <Icon name="arrow" size={17} /></a
+        >
+      </article>
+      <article id="bundle">
+        <h3>{t('单文件离线安装', 'Single-file installation')}</h3>
+        {
+          media ? (
+            <>
+              <p>
+                <strong>
+                  {!media.current && t('较早组合 · ', 'Previous bundle · ')}
+                  {parts.server} {media.server} + {parts.resources} {media.resource}
+                </strong>
+              </p>
+              <p>
+                {t(
+                  '含全部支持平台的引擎和完整题库，不含插件。选择「本地 ZIP / 离线目录」直接导入，无需解压。',
+                  'Includes all supported engines and full resources, not the plugin. Choose local ZIP in the wizard and import it without unzipping.',
+                )}{' '}
+                {audio(media.audio)}
+              </p>
+              <Files
+                lang={lang}
+                files={[media.artifact]}
+                extras={[{ name: 'checksums.txt', url: media.checksums }]}
+                featured
+              />
+            </>
+          ) : (
+            <p>
+              {t(
+                '暂无可核对的整合包，请用在线向导或分组件下载。',
+                'No verified bundle is available. Use online setup or the individual downloads.',
+              )}
+            </p>
+          )
+        }
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2><span>3</span>{t('打开机考终端', 'Open the practice workspace')}</h2><p>
+      {
+        t(
+          '有旧进度时先恢复学习快照，再从 Obsidian 打开机考终端。已经装好？在「更新与资源」中检查更新即可。',
+          'Restore any previous progress before you start. If you’re already set up, check for updates in the plugin instead.',
+        )
+      }
+    </p>
+  </section>
+  <section id="files">
+    <h2>{t('分组件下载', 'Individual downloads')}</h2>
+    <p>
+      {
+        t(
+          '官方源、BRAT、Gitee 和自建 R2 各自维护，不会自动切源。请从同一构建安装四个必需资源库，不要跨版本拼装。',
+          'The official source, BRAT, Gitee and self-hosted R2 are maintained separately. Sources never switch automatically. Keep the four required databases from the same build.',
+        )
+      }
+    </p>
+    <div class="pair separate">
+      {
+        [server, resources].map((row) => (
+          <article>
+            <h3>
+              {parts[row.kind]} <small>{row.version}</small>
+            </h3>
+            {row.kind === 'resources' ? (
+              <p>
+                {row.minimum && (
+                  <strong>
+                    {t('最低引擎版本', 'Minimum engine')} {row.minimum} <br />
+                  </strong>
+                )}
+                {t(
+                  '完整包包含题图。轻量包仅含数据库，不含题图或音频地址，需要兼容的媒体源。',
+                  'The full pack includes images. The database-only pack omits images and audio links and requires a compatible media source.',
+                )}
+              </p>
+            ) : (
+              <p>
+                {t(
+                  '只选本机平台。Mac 用户可在「关于本机」中查看芯片类型。',
+                  'Choose your platform. On a Mac, check your chip under About This Mac.',
+                )}
+              </p>
+            )}
+            <Files lang={lang} files={row.files} extras={row.extras} />
+          </article>
+        ))
+      }
+    </div>
+  </section>
+  <section id="history">
+    <h2>{t('历史版本', 'Previous releases')}</h2>
+    {
+      kinds.map((kind) => (
+        <details>
+          <summary>{parts[kind]}</summary>
+          {entries[kind].slice(1).map((row) => (
+            <div class="archive">
+              <h3>
+                <a href={row.url}>{row.version} ↗</a> <small>{row.publishedAt.slice(0, 10)}</small>
+              </h3>
+              {row.audio && (
+                <p>
+                  {row.minimum && `${parts.server} ≥ ${row.minimum} · `}
+                  {audio(row.audio)}
+                </p>
+              )}
+              <Files lang={lang} files={row.files} extras={row.extras} />
+            </div>
+          ))}
+        </details>
+      ))
+    }
+    <a href={releases} class="link">{t('查看全部正式发布记录', 'See all releases')} ↗</a>
+  </section>
+  <div
+    id="notice"
+    role="status"
+    data-success={t('已复制', 'Copied')}
+    data-failure={t('请选择并手动复制', 'Select and copy manually')}
+    hidden
+  >
+  </div>
+</div>
+<script>
+  const notice = document.querySelector<HTMLElement>('#notice')!;
+  let timer: number;
+  // 剪贴板权限不可用时展示完整原值供选择，避免用户只能看到截短的摘要。
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach(
+    (button) =>
+      (button.onclick = async () => {
+        const value = button.dataset.copy!;
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        } catch {
+          /* 保留可手工复制的文本 */
+        }
+        notice.textContent = `${copied ? notice.dataset.success : notice.dataset.failure} · ${value}`;
+        notice.hidden = false;
+        clearTimeout(timer);
+        timer = window.setTimeout(() => (notice.hidden = true), copied ? 2600 : 15000);
+      }),
+  );
+</script>
+<style>
+  .jump {
+    display: flex;
+    gap: 6px 24px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+    color: var(--blue);
+    font-weight: 580;
+    font-size: 15px;
+  }
+  .jump a:hover {
+    text-decoration: underline;
+  }
+  section + section {
+    margin-top: 54px;
+  }
+  section h2 {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+  }
+  h2 span {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: 50%;
+    font-size: 17px;
+    color: white;
+    background: var(--accent);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 22px;
+  }
+  article {
+    padding: 26px 28px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  article p,
+  .archive p {
+    margin: 12px 0;
+    font-size: 15px;
+  }
+  article .caption {
+    font-size: 12px;
+    margin-bottom: 0;
+  }
+  .status {
+    color: var(--warn);
+    font-weight: 570;
+  }
+  .synced {
+    color: var(--green);
+  }
+  .recommended {
+    background: linear-gradient(150deg, var(--soft), var(--paper));
+    border-color: var(--tint);
+  }
+  small {
+    color: var(--blue);
+    font-size: 14px;
+    padding-left: 5px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .copy-repo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border: 1px solid var(--line);
+    padding: 10px 13px;
+    gap: 8px;
+    border-radius: 10px;
+    cursor: copy;
+    background: var(--wash);
+  }
+  .archive {
+    padding: 20px 0 30px;
+  }
+  .archive + .archive {
+    border-top: 1px solid var(--line);
+  }
+  #history > .link {
+    margin-top: 24px;
+  }
+  #notice {
+    position: fixed;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    border-radius: 12px;
+    color: var(--paper);
+    background: var(--ink);
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    max-width: 92%;
+    width: max-content;
+    overflow-wrap: anywhere;
+    padding: 14px 20px;
+    user-select: text;
+  }
+  @media (max-width: 900px) {
+    .pair {
+      grid-template-columns: 1fr;
+    }
+    .jump {
+      gap: 12px 18px;
+    }
+  }
+  @media (max-width: 600px) {
+    article {
+      padding: 21px 18px;
+    }
+    .jump {
+      font-size: 14px;
+    }
+    section + section {
+      margin-top: 42px;
+    }
+  }
+</style>

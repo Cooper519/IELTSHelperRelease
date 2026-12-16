@@ -1,0 +1,211 @@
+---
+/** Module：全站静态入口与无框架的导航交互。Flow：页面和语言组合 → 共用发行快照 → 明暗主题、导航与页脚。 */
+import { pages, labels, slug, type Lang, type Page } from '../i18n';
+import { loadReleases, type Portal } from '../data/releases';
+import { official, mirror, releases } from '../data/catalog';
+import Home from '../components/Home.astro';
+import Downloads from '../components/Downloads.astro';
+import Guide from '../components/Guide.astro';
+import Changelog from '../components/Changelog.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/global.css';
+
+/** Function：共用一次版本核对，生成全部静态页面。In：无。Out：路由与只读页面属性。
+ * Errors / Side Effects：构建期读取清单和发行服务，校核冲突时停止。 */
+export async function getStaticPaths() {
+  const data = await loadReleases();
+  return (['zh', 'en'] as const).flatMap((lang) =>
+    pages.map((page) => ({
+      params: { path: slug(lang, page).slice(0, -1) || undefined },
+      props: { lang, page, data },
+    })),
+  );
+}
+interface Props {
+  lang: Lang;
+  page: Page;
+  data: Portal;
+}
+const { lang, page, data } = Astro.props;
+const { url, titles, t } = labels(lang);
+const brand = import.meta.env.BASE_URL + 'favicon.svg';
+const other = lang === 'zh' ? 'en' : 'zh';
+const pageLinks = { zh: labels('zh').url(page), en: labels('en').url(page) };
+const title =
+  page === 'home'
+    ? t('IELTS Helper · 在 Obsidian 里练雅思', 'IELTS Helper · Practice IELTS in Obsidian')
+    : `${titles[page]} · IELTS Helper`;
+const desc = {
+  home: t(
+    '用本机工作台练习雅思听说读写，把错题、批注和复盘写回 Obsidian。',
+    'Practice all four IELTS skills locally and keep your notes, corrections and vocabulary in Obsidian.',
+  ),
+  downloads: t(
+    '下载 Obsidian 插件、Windows 和 macOS 配套引擎、题库与整合包。',
+    'Get the Obsidian plugin, Windows and macOS engine, resources and bundle.',
+  ),
+  guide: t(
+    '在线安装、整合包导入、学习快照和常见问题。',
+    'Set up IELTS Helper, import the bundle and sync your progress.',
+  ),
+  changelog: t(
+    '按组件查看正式版本更新和兼容性。',
+    'Explore official releases and compatibility by component.',
+  ),
+}[page];
+---
+
+<!doctype html>
+<html lang={t('zh-CN', 'en')} data-en={pageLinks.en} data-home={page === 'home' ? 'yes' : 'no'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title><meta name="description" content={desc} />
+    <meta property="og:title" content={title} /><meta property="og:description" content={desc} />
+    <link rel="icon" href={brand} type="image/svg+xml" />
+    <link rel="canonical" href={new URL(url(page), Astro.site)} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL(pageLinks.zh, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(pageLinks.en, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(pageLinks.zh, Astro.site)} />
+    <script is:inline>
+      // 首帧沿用系统或已选主题。仅从站外直达首页时恢复语言，保留深链接指定的语言。
+      const root = document.documentElement;
+      let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+      try {
+        const choice = localStorage.getItem('ielts-portal-theme');
+        if (choice) dark = choice === 'dark';
+        if (
+          root.dataset.home === 'yes' &&
+          root.lang === 'zh-CN' &&
+          !document.referrer &&
+          localStorage.getItem('ielts-portal-lang') === 'en'
+        ) {
+          location.replace(root.dataset.en + location.search + location.hash);
+        }
+      } catch {
+        /* 浏览器禁用存储时按当前地址和系统主题显示。 */
+      }
+      root.classList.toggle('dark', dark);
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">{t('跳到主要内容', 'Skip to content')}</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="brand" href={url('home')}
+          ><img width="34" height="34" src={brand} alt="" />IELTS Helper</a
+        >
+        <nav id="nav" aria-label={t('主导航', 'Main navigation')}>
+          {
+            pages.map((p) => (
+              <a href={url(p)} aria-current={page === p ? 'page' : undefined}>
+                {titles[p]}
+              </a>
+            ))
+          }
+        </nav>
+        <div class="tools">
+          <a
+            id="language"
+            lang={other}
+            data-lang={other}
+            href={pageLinks[other]}
+            aria-label={t('English', '简体中文')}><Icon name="globe" size={18} />{t('EN', '中文')}</a
+          >
+          <button id="theme" aria-label={t('切换深色模式', 'Toggle dark mode')}
+            ><span class="on-light"><Icon name="moon" /></span><span class="on-dark"
+              ><Icon name="sun" /></span
+            ></button
+          >
+          <a
+            class="repo"
+            href={`https://github.com/${official}`}
+            aria-label={t('GitHub 发布仓库', 'GitHub release repository')}
+            ><Icon name="github" size={22} /></a
+          >
+          <button id="menu" aria-controls="nav" aria-expanded="false" aria-label={t('菜单', 'Menu')}
+            ><Icon name="menu" /><Icon name="close" /></button
+          >
+        </div>
+      </div>
+    </header>
+    {
+      data.offline && (
+        <aside class="offline">
+          {t(
+            '离线预览 · 镜像与附加下载信息未核对',
+            'Offline preview · Mirror and additional assets not checked',
+          )}
+        </aside>
+      )
+    }
+    <main id="content">
+      {page === 'home' && <Home lang={lang} data={data} />}
+      {page === 'downloads' && <Downloads lang={lang} data={data} />}
+      {page === 'guide' && <Guide lang={lang} />}
+      {page === 'changelog' && <Changelog lang={lang} data={data} />}
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="foot-top">
+          <a class="brand" href={url('home')}
+            ><img src={brand} alt="" width="28" height="28" />IELTS Helper</a
+          >
+          <div class="flex flex-wrap gap-x-6 gap-y-3">
+            {pages.slice(1).map((p) => <a href={url(p)}>{titles[p]}</a>)}
+            <a href={releases}>GitHub Releases ↗</a><a href={`https://github.com/${mirror}`}
+              >{t('BRAT 镜像', 'BRAT mirror')} ↗</a
+            >
+            <a href={`https://github.com/${official}/blob/main/RELEASES.md`}
+              >{t('发布记录', 'Release index')} ↗</a
+            >
+          </div>
+        </div>
+        <p>
+          {
+            t(
+              '独立学习工具，与雅思考试主办方及 Obsidian 无隶属关系。',
+              'An independent study tool, unaffiliated with the IELTS partners or Obsidian.',
+            )
+          }
+        </p>
+      </div>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      const theme = document.querySelector<HTMLButtonElement>('#theme')!;
+      const language = document.querySelector<HTMLAnchorElement>('#language')!;
+      const menu = document.querySelector<HTMLButtonElement>('#menu')!;
+      const nav = document.querySelector<HTMLElement>('#nav')!;
+      theme.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+      theme.onclick = () => {
+        const dark = root.classList.toggle('dark');
+        theme.setAttribute('aria-pressed', String(dark));
+        try {
+          localStorage.setItem('ielts-portal-theme', dark ? 'dark' : 'light');
+        } catch {
+          /* 本页仍生效 */
+        }
+      };
+      language.onclick = () => {
+        language.search = location.search;
+        language.hash = location.hash;
+        try {
+          localStorage.setItem('ielts-portal-lang', language.dataset.lang!);
+        } catch {
+          /* 仍走同页链接 */
+        }
+      };
+      menu.onclick = () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open')));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('open')) {
+          menu.click();
+          menu.focus();
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (nav.classList.contains('open') && !menu.contains(e.target as Node)) menu.click();
+      });
+    </script>
+  </body>
+</html>

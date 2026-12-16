@@ -1,0 +1,144 @@
+---
+/** Module：固定版本附件。Flow：真实安装条目 → 文件、体积、完整校验值和可用辅助附件。 */
+import type { Download, Entry } from '../data/catalog';
+import { text, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+interface Props {
+  lang: Lang;
+  files: Download[];
+  extras: Entry['extras'];
+  featured?: boolean;
+}
+const { lang, files, extras, featured } = Astro.props;
+const t = text(lang);
+const names: Record<string, string> = {
+  plugin: t('插件 ZIP', 'Plugin ZIP'),
+  bundle: t('整合 ZIP', 'Bundle ZIP'),
+  'win-amd64': 'Windows x64',
+  'darwin-arm64': t('macOS · Apple 芯片', 'macOS · Apple silicon'),
+  'darwin-amd64': 'macOS · Intel',
+  full: t('完整资源包', 'Full resources'),
+  'db-pack': t('轻量 DB 包', 'Database only'),
+};
+---
+
+<div class:list={['files', { featured }]}>
+  {
+    files.map((f) => {
+      const [key, part] = f.label.split(':');
+      const name = names[key] + (part ? ` · ${part}` : '');
+      const size =
+        f.size > 1048576 ? (f.size / 1048576).toFixed(1) + ' MiB' : (f.size / 1024).toFixed(1) + ' KiB';
+      return (
+        <div class="file">
+          <a class={featured ? 'button primary' : 'link'} href={f.url} title={f.file}>
+            <Icon name="download" size={17} />
+            {featured && t('下载', 'Download ')}
+            {name}
+          </a>
+          <span>{size}</span>
+          <button
+            data-copy={f.sha256}
+            aria-label={`${name} · ${t('复制', 'Copy')} SHA-256`}
+            title={f.sha256}
+          >
+            <Icon name="copy" size={15} /> SHA-256
+          </button>
+        </div>
+      );
+    })
+  }
+  <div class="extras">
+    {
+      extras.map((e) => (
+        <a href={e.url}>
+          {e.name === 'checksums.txt'
+            ? t('校验清单', 'Checksums')
+            : e.name === 'build-provenance.json'
+              ? t('构建溯源', 'Build provenance')
+              : t('组件清单', 'Component manifest')}{' '}
+          ↗
+        </a>
+      ))
+    }
+  </div>
+</div>
+<style>
+  .file,
+  .extras,
+  .file button {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .file {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .featured .file {
+    border: 0;
+    gap: 12px;
+  }
+  .file > span,
+  .file button,
+  .extras {
+    color: var(--muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .file > span {
+    margin-left: auto;
+  }
+  .featured .file > span {
+    margin-left: 0;
+  }
+  .file button {
+    gap: 6px;
+    padding: 5px 0;
+    cursor: copy;
+  }
+  .file button:hover,
+  .extras a:hover {
+    color: var(--blue);
+  }
+  .extras {
+    padding-top: 12px;
+    gap: 8px 20px;
+  }
+  .extras:empty {
+    display: none;
+  }
+  .featured .extras {
+    padding-top: 0;
+  }
+  .file a {
+    text-align: left;
+  }
+  .file .button {
+    font-size: 14px;
+    padding: 10px 15px;
+  }
+  @media (max-width: 600px) {
+    .file {
+      gap: 5px 15px;
+    }
+    .file > a {
+      width: 100%;
+      justify-content: flex-start;
+    }
+    .file .button {
+      justify-content: center;
+    }
+    .file > span {
+      margin-left: 0;
+    }
+    .file button {
+      padding-block: 8px;
+    }
+    .extras {
+      gap: 8px 14px;
+    }
+  }
+</style>

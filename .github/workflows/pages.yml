@@ -1,0 +1,71 @@
+name: 更新双语下载官网
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'manifest.json', '.github/workflows/pages.yml']
+  release:
+    types: [published]
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-portal
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >-
+      github.repository == 'Cooper519/IELTSHelperRelease' &&
+      ((github.event_name == 'release' && !github.event.release.prerelease) ||
+       (github.event_name != 'release' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      # 发布事件可能指向早于聚合清单的标签，站点只构建主分支。
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          package_json_file: site/package.json
+          run_install: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test && pnpm check
+      - name: 核对公开附件并生成静态页面
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: pnpm build
+      - run: pnpm verify
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: 部署已检查的静态页面
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        id: publish

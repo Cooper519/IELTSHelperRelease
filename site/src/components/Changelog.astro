@@ -1,0 +1,191 @@
+---
+/** Module：按时间和组件检索公开变更。Flow：清单日期与审核摘要 → 时间线和可分享的筛选地址。 */
+import { kinds } from '../data/catalog';
+import { summaries } from '../data/notes';
+import type { Portal } from '../data/releases';
+import { labels, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+  data: Portal;
+}
+const { lang, data } = Astro.props;
+const { t, titles, parts } = labels(lang);
+const rows = kinds
+  .flatMap((k) => data.entries[k])
+  .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+---
+
+<div class="wrap inner timeline">
+  <div class="page-intro">
+    <h1>{titles.changelog}</h1>
+    <p>
+      {
+        t(
+          '插件、引擎和题库独立更新。选择一个组件，查看与你有关的改动。',
+          'The plugin, engine and resources update independently. Filter by component to see what changed.',
+        )
+      }
+    </p>
+    <div class="filters" role="group" aria-label={t('按组件筛选', 'Filter by component')}>
+      {
+        Object.entries({ all: t('全部', 'All'), ...parts }).map(([key, title]) => (
+          <button data-filter={key} aria-pressed={key === 'all' ? 'true' : 'false'}>
+            {title}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  {
+    rows.map((row) => (
+      <article data-kind={row.kind}>
+        <time datetime={row.publishedAt}>{row.publishedAt.slice(0, 10)}</time>
+        <div>
+          <h2>
+            <>
+              <span>{parts[row.kind]}</span>
+              <a href={row.url}>{row.version} ↗</a>
+            </>
+          </h2>
+          <p>
+            {summaries[row.tag]?.[lang === 'zh' ? 0 : 1] ??
+              t(
+                '点击版本号查看正式发布说明。',
+                'Select the version to read the official release notes.',
+              )}
+          </p>
+          {row.minimum && (
+            <small>
+              {t('最低引擎版本', 'Minimum engine version')} {row.minimum}
+            </small>
+          )}
+        </div>
+      </article>
+    ))
+  }
+</div>
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const rows = document.querySelectorAll<HTMLElement>('[data-kind]');
+  /** Function：按链接中的合法组件筛选。In：当前 URL。Out：无。Side Effects：同步高亮和时间线可见性。 */
+  function filterFeed() {
+    const value = new URL(location.href).searchParams.get('component');
+    const key = buttons.find((b) => b.dataset.filter === value)?.dataset.filter ?? 'all';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
+    rows.forEach((row) => (row.hidden = key !== 'all' && key !== row.dataset.kind));
+  }
+  buttons.forEach(
+    (button) =>
+      (button.onclick = () => {
+        const url = new URL(location.href);
+        const value = button.dataset.filter!;
+        if (value === 'all') url.searchParams.delete('component');
+        else url.searchParams.set('component', value);
+        history.replaceState(null, '', url);
+        filterFeed();
+      }),
+  );
+  filterFeed();
+</script>
+<style>
+  .timeline {
+    max-width: 910px;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-top: 28px;
+  }
+  .filters button {
+    padding: 7px 17px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .filters button:hover {
+    color: var(--blue);
+  }
+  .filters button[aria-pressed='true'] {
+    background: var(--soft);
+    color: var(--blue);
+  }
+  article:not([hidden]) {
+    display: grid;
+    grid-template-columns: 165px 1fr;
+  }
+  time,
+  small {
+    color: var(--muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  time {
+    padding-top: 4px;
+  }
+  article div {
+    position: relative;
+    border-left: 1px solid var(--line);
+    padding: 0 0 46px 39px;
+  }
+  article div:before {
+    content: '';
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    background: var(--paper);
+    border: 2px solid var(--blue);
+    left: -6px;
+    top: 10px;
+    border-radius: 50%;
+  }
+  article h2 {
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  article span {
+    background: var(--soft);
+    color: var(--blue);
+    font-size: 14px;
+    border-radius: 7px;
+    padding: 6px 11px;
+    letter-spacing: 0;
+  }
+  article[data-kind='plugin'] span {
+    background: color-mix(in srgb, var(--green) 10%, var(--paper));
+    color: var(--green);
+  }
+  article[data-kind='resources'] span {
+    background: var(--lavender);
+    color: var(--ink);
+  }
+  small {
+    display: block;
+    margin-top: 7px;
+  }
+  @media (max-width: 620px) {
+    article:not([hidden]) {
+      display: block;
+      position: relative;
+    }
+    article div {
+      padding: 0 0 38px 22px;
+    }
+    time {
+      display: block;
+      padding: 0 0 7px 22px;
+      border-left: 1px solid var(--line);
+    }
+    .filters {
+      gap: 6px;
+    }
+    .filters button {
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+  }
+</style>

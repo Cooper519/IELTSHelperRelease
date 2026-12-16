@@ -1,0 +1,280 @@
+---
+/** Module：从机考预览到复盘与安装的首页。Flow：正式版本和双语文案 → 产品演示与下载入口。 */
+import { labels, type Lang } from '../i18n';
+import type { Portal } from '../data/releases';
+import Icon from './Icon.astro';
+import Workbench from './Workbench.astro';
+import Diagram from './Diagram.astro';
+interface Props {
+  lang: Lang;
+  data: Portal;
+}
+const { lang, data } = Astro.props;
+const { t, url, parts } = labels(lang);
+const { entries } = data;
+const features = [
+  [
+    'book',
+    t('听说读写，按需练习', 'Practice all four skills'),
+    t(
+      '限时完成一整套练习，或挑一个薄弱环节单独练。阅读时标出证据，听力时逐句回放。',
+      'Take a timed test or focus on one skill. Highlight evidence in a passage and replay a recording sentence by sentence.',
+    ),
+  ],
+  [
+    'audio',
+    t('从听清一个词开始', 'Train your ear'),
+    t(
+      '在英美发音之间切换，用听写、语境填空和语法练习，补上反复出错的细节。',
+      'Switch between British and American pronunciation. Use dictation, gap fills and grammar exercises to work on persistent mistakes.',
+    ),
+  ],
+  [
+    'note',
+    t('把错题留在笔记里', 'Turn mistakes into notes'),
+    t(
+      '对照原文和答案，把复盘写回 Obsidian。生词加入词汇中心，按间隔复习。',
+      'Compare answers with the passage, save the review to Obsidian and revisit new words with spaced repetition.',
+    ),
+  ],
+  [
+    'laptop',
+    t('学习记录保存在本机', 'Keep progress local'),
+    t(
+      '题库和个人进度分开保存。更新题库时，历史作答仍留在自己的学习库里。',
+      'Practice history lives separately from the question bank, so resource updates leave your answers in place.',
+    ),
+  ],
+  [
+    'sync',
+    t('换台电脑，接着练', 'Pick up on another computer'),
+    t(
+      '让快照随私人笔记同步，或使用自己的存储。两端都有新进度时，先保留双方副本。',
+      'Sync snapshots with a private vault or use your own storage. If both devices change, keep both copies before choosing.',
+    ),
+  ],
+  [
+    'layers',
+    t('只更新需要的部分', 'Update only what changed'),
+    t(
+      '插件、引擎和题库独立更新。下载中断后可以续传，不用为了一个小修复重下整套题库。',
+      'Update the plugin, engine or resources separately. Resume interrupted downloads without fetching the whole collection again.',
+    ),
+  ],
+] as const;
+const faqs = [
+  [
+    t('可以在手机或平板上使用吗？', 'Can I use a phone or tablet?'),
+    t(
+      '目前需要 Obsidian 桌面版，支持 Windows x64、Apple 芯片和 Intel 芯片的 Mac。无需另装 Python 或 Node.js。',
+      'You need Obsidian desktop on Windows x64 or a Mac with Apple silicon or Intel. No separate Python or Node.js installation is needed.',
+    ),
+  ],
+  [
+    t('下载整合包后，所有录音都能离线播放吗？', 'Does the bundle include every recording?'),
+    entries.resources[0].audio === 'offline'
+      ? t(
+          '标注为离线音频的完整资源包包含录音。下载时请核对整合包对应的音频模式。',
+          'Full resources marked offline include recordings. Check the audio mode of the bundle you select.',
+        )
+      : t(
+          '当前完整资源包提供题库和题图，录音按需获取。每段录音第一次播放需要联网，缓存成功后才可以离线回听。',
+          'The current full pack includes questions and images. Each recording needs an internet connection on first play. Once cached, it can be replayed offline.',
+        ),
+  ],
+  [
+    t('会改动我自己写的复盘吗？', 'What happens to my own notes?'),
+    t(
+      '自动更新只写入生成区，保留人工复盘区。若你改过生成区，新内容会另存为 .generated.md，供你对照。',
+      'Only the generated section is updated. Personal notes stay intact. If you edited the generated section, changes go to a separate .generated.md file.',
+    ),
+  ],
+  [
+    t('一定要开通同步吗？', 'Do I have to enable sync?'),
+    t(
+      '不用。选择「仅本地」就能练习，换设备时也可以手动导出和导入快照。',
+      'No. Choose local-only mode and export a snapshot manually when you switch computers.',
+    ),
+  ],
+  [
+    t('为什么 BRAT 和官网下载的版本不同？', 'Why might BRAT offer a different version?'),
+    t(
+      'BRAT 镜像独立同步，只提供插件。下载中心会标明版本差异，需要新版时请使用官方插件 ZIP。',
+      'BRAT is a separate plugin mirror. Downloads shows any version gap. Use the official ZIP when you need the newest plugin.',
+    ),
+  ],
+  [
+    t('有旧版学习记录，怎样迁移？', 'Can I bring over older progress?'),
+    t(
+      '先备份旧库。向导可连接已有安装或导入旧路径，旧学习库需另行迁移。使用指南列出了操作顺序。',
+      'Back up your old database first. The wizard can reconnect an existing installation or import paths. Older progress needs a separate migration, described in the guide.',
+    ),
+  ],
+];
+---
+
+<section class="hero">
+  <div class="wrap relative">
+    <a class="news" href={url('changelog')}
+      ><span class="signal"></span>
+      {
+        (['plugin', 'server', 'resources'] as const).map((k) => (
+          <span>
+            {parts[k]} {entries[k][0].version}
+          </span>
+        ))
+      }
+      <Icon name="chevron" size={15} />
+    </a>
+    <h1>
+      {t('在 Obsidian 里', 'Practice IELTS ')}<span
+        >{t('练雅思', 'in Obsidian')}<svg
+          aria-hidden="true"
+          viewBox="0 0 240 15"
+          preserveAspectRatio="none"
+          ><path d="M2 12C59-1 176-5 238 10 164 5 85 5 2 15Z" fill="currentColor"></path></svg
+        ></span>
+    </h1>
+    <p class="hero-copy">
+      {
+        t(
+          '在本机练习听说读写，把错题、批注和复盘写回自己的笔记。',
+          'Practice all four skills locally. Keep your answers, highlights and reflections in your own notes.',
+        )
+      }
+    </p>
+    <div class="actions">
+      <a class="button primary" href={url('downloads')}
+        ><Icon name="download" />{t('下载安装', 'Download')}</a
+      >
+      <a class="button" href={url('guide')}><Icon name="book" />{t('使用指南', 'Setup guide')}</a>
+    </div>
+    <div class="platform">
+      {t('适用于 Obsidian 桌面版', 'For Obsidian desktop')}<span>·</span>Windows x64<span>·</span>macOS
+    </div>
+    <Workbench lang={lang} />
+  </div>
+</section>
+<section class="wrap section" id="features">
+  <div class="section-title">
+    <h2>{t('从一次练习，到下一次复习', 'From practice to review')}</h2>
+    <p>
+      {
+        t(
+          '做题时留下线索，复盘时找出原因，再把生词带进下一轮练习。',
+          'Mark the clues, work out why an answer was wrong and bring new words into your next session.',
+        )
+      }
+    </p>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-14 gap-y-11">
+    {
+      features.map(([icon, title, copy]) => (
+        <div class="feature">
+          <>
+            <div class="icon-box">
+              <Icon name={icon} size={24} />
+            </div>
+            <h3>{title}</h3>
+            <p>{copy}</p>
+          </>
+        </div>
+      ))
+    }
+  </div>
+</section>
+<div class="soft-bg">
+  <div class="wrap section grid gap-20">
+    <section class="split">
+      <Diagram lang={lang} kind="review" /><div>
+        <p class="eyebrow">{t('Obsidian 联动', 'Obsidian integration')}</p>
+        <h2>{t('答案会更新，你的思考会留下', 'Your own reflections stay yours')}</h2>
+        <p>
+          {
+            t(
+              '交卷后，把题面、答案和批注整理成 Markdown。下次回写时，只更新自动生成的部分。你写下的错因，仍然留在原来的位置。',
+              'Save the questions, answers and highlights as Markdown. On the next review, only the generated section changes. Your reasoning stays right where you wrote it.',
+            )
+          }
+        </p>
+        <a class="link" href={url('guide') + '#notes'}
+          >{t('了解复盘回写', 'How review notes work')} <Icon name="arrow" size={17} /></a
+        >
+      </div>
+    </section>
+    <section class="split reverse">
+      <div>
+        <p class="eyebrow">{t('本地优先', 'Local first')}</p>
+        <h2>{t('笔记留在 Vault，题库放在外面', 'Your vault is for notes')}</h2>
+        <p>
+          {
+            t(
+              '题库、作答记录和音频缓存放在本机独立目录。只有你选择同步时，学习快照才会随私人笔记或指定的存储服务传输。',
+              'Keep resources, answers and audio caches outside the vault. Progress snapshots travel with your private notes or storage provider only when you choose to sync.',
+            )
+          }
+        </p>
+        <a class="link" href={url('guide') + '#sync'}
+          >{t('选择同步方式', 'Explore sync options')} <Icon name="arrow" size={17} /></a
+        >
+      </div><Diagram lang={lang} kind="folders" />
+    </section>
+  </div>
+</div>
+<section class="wrap section">
+  <div class="section-title"><h2>{t('开始第一次练习', 'Start your first session')}</h2></div>
+  <div class="grid md:grid-cols-3 gap-9 steps">
+    {
+      [
+        [
+          t('启用插件', 'Enable the plugin'),
+          t(
+            '通过 BRAT 或官方 ZIP，在 Obsidian 桌面版中安装。',
+            'Install via BRAT or the official ZIP in Obsidian desktop.',
+          ),
+        ],
+        [
+          t('安装引擎与题库', 'Get the engine and resources'),
+          t(
+            '跟随向导在线安装，或直接导入整合 ZIP。',
+            'Use the online wizard or import the bundle without unzipping it.',
+          ),
+        ],
+        [
+          t('打开机考终端', 'Open the workspace'),
+          t(
+            '想接回已有进度？先恢复快照，再开始练习。',
+            'Restore a snapshot first if you have saved progress, then begin.',
+          ),
+        ],
+      ].map(([title, body], i) => (
+        <div>
+          <>
+            <span>0{i + 1}</span>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </>
+        </div>
+      ))
+    }
+  </div>
+</section>
+<section class="wrap faq">
+  <h2>{t('常见问题', 'Common questions')}</h2><div>
+    {
+      faqs.map(([q, a]) => (
+        <details>
+          <>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </>
+        </details>
+      ))
+    }
+  </div>
+</section>
+<section class="last">
+  <h2>{t('把下一次练习带进 Obsidian', 'Ready to practice in Obsidian?')}</h2><a
+    class="button primary"
+    href={url('downloads')}>{t('前往下载中心', 'Go to downloads')} <Icon name="arrow" /></a>
+</section>
